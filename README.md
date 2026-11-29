@@ -4,7 +4,7 @@ Welcome to the csfcasalcomba project! This is a modern, high-performance web app
 
 ## 📖 About This Site
 
-This website serves as the online presence for the "Centro Social e Paroquial de Casal Comba", a social solidarity institution. The site provides information about the institution, its services, and its projects. It is designed to be a resource for the community, offering details on services for children and seniors, as well as institutional documents and contact information.
+This website serves as the online presence for the "Centro Social da Freguesia de Casal Comba", a social solidarity institution. The site provides information about the institution, its services, and its projects. It is designed to be a resource for the community, offering details on services for children and seniors, as well as institutional documents and contact information.
 
 ## Sitemap
 

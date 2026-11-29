@@ -16,7 +16,6 @@ export default function JsonLd() {
           postalCode: '3050-151',
           streetAddress: 'Rua da Portela, nº 16',
         },
-        alternateName: 'Centro Social e Paroquial de Casal Comba',
         contactPoint: [
           {
             '@type': 'ContactPoint',

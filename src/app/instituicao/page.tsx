@@ -56,8 +56,8 @@ export default function Instituicao() {
       <TextColumns data={valuesData} />
       <SectionWrapper>
         <SectionHeader
-          description="Orgãos eleitos e responsáveis por representar e gerir a organização, tomando decisões importantes e assegurando o cumprimento das leis e regulamentos."
-          title="Orgão Sociais"
+          description="Órgãos eleitos e responsáveis por representar e gerir a organização, tomando decisões importantes e assegurando o cumprimento das leis e regulamentos."
+          title="Órgãos Sociais"
         />
       </SectionWrapper>
       <Boards data={boardsData} />

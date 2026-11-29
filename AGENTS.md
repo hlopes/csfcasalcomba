@@ -1,6 +1,6 @@
 # AGENTS.md
 
-**csfcasalcomba** — institutional website for "Centro Social e Paroquial de Casal Comba" (Next.js 16 App Router, TypeScript, Tailwind v4).
+**csfcasalcomba** — institutional website for "Centro Social da Freguesia de Casal Comba" (Next.js 16 App Router, TypeScript, Tailwind v4).
 
 This is the canonical instruction file. `GEMINI.md` / `CLAUDE.md` are write-once pointers to it; their only possible update is a path change to this file.
 

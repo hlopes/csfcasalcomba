@@ -15,7 +15,7 @@ export default function Home() {
         />
         <Animate delay={0.4} direction="left" duration={0.2}>
           <div className="flex justify-center">
-            <ArrowLink href="/" text="Voltar ao ínicio" variant="outline" />
+            <ArrowLink href="/" text="Voltar ao início" variant="outline" />
           </div>
         </Animate>
       </SectionWrapper>
