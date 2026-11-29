@@ -42,6 +42,6 @@ export const menuData: MenuEntry[] = [
     id: 5,
     newTab: false,
     path: '/contato',
-    title: 'Contato',
+    title: 'Contacto',
   },
 ]

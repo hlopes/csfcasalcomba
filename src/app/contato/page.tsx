@@ -19,23 +19,23 @@ export const metadata: Metadata = {
         width: 1920,
       },
     ],
-    title: 'Contato',
+    title: 'Contacto',
     url: '/contato',
   },
-  title: 'Contato',
+  title: 'Contacto',
   twitter: {
     card: 'summary_large_image',
     description:
       'Entre em contacto com o Centro Social da Freguesia de Casal Comba. Encontre as nossas informações de contacto, morada e envie-nos uma mensagem.',
     images: ['/images/contato/hero.jpg'],
-    title: 'Contato',
+    title: 'Contacto',
   },
 }
 
 export default function Contato() {
   return (
     <main id="main-content">
-      <HeroSecondary imageUrl="/images/contato/hero.jpg" title="Contato" />
+      <HeroSecondary imageUrl="/images/contato/hero.jpg" title="Contacto" />
       <SectionWrapper>
         <SectionHeader
           description="Gostaria de obter alguma informação adicional? Teve algum problema técnico usando o site? Informe-nos."

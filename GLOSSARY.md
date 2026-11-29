@@ -1,6 +1,6 @@
 # csfcasalcomba
 
-Institutional website for the Centro Social e Paroquial de Casal Comba. Content is data under `src/data/`; pages under `src/app/` pass it to modules under `src/components/`.
+Institutional website for the Centro Social da Freguesia de Casal Comba. Content is data under `src/data/`; pages under `src/app/` pass it to modules under `src/components/`.
 
 ## Language
 
