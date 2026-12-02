@@ -14,6 +14,7 @@ import Footer from '@/components/footer/Footer'
 import Header from '@/components/header/Header'
 import ExternalLinksMenu from '@/components/external-links-menu/ExternalLinksMenu'
 import JsonLd from '@/components/json-ld/JsonLd'
+import ScrollReveal from '@/components/scroll-reveal/ScrollReveal'
 import ScrollToTop from '@/components/scroll-to-top/ScrollToTop'
 import { Toaster } from '@/components/ui/sonner'
 
@@ -92,6 +93,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             <Header />
             {children}
             <Footer />
+            <ScrollReveal />
             <ScrollToTop />
             <ExternalLinksMenu />
             {/* TODO: Re-enable when IRS campaign is active again */}

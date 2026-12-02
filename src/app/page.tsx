@@ -5,7 +5,7 @@ import HomeMembership from '@/components/home/HomeMembership'
 import HomeMission from '@/components/home/HomeMission'
 import HomePartners from '@/components/home/HomePartners'
 import HomeResponses from '@/components/home/HomeResponses'
-import { responseGroups, values } from '@/data/home/responses-data'
+import { responseGroups, values } from '@/data/responses-data'
 import { data as visionMission } from '@/data/instituicao/vision-mission-data'
 import { data as brands } from '@/data/projectos-parcerias/brands-data'
 

@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 
 import Diagram from '@/app/organograma/diagram'
-import HeroSecondary from '@/components/hero/HeroSecondary'
-import SectionWrapper from '@/components/section-wrapper/SectionWrapper'
+import PageHero from '@/components/page/PageHero'
 
 export const metadata: Metadata = {
   description:
@@ -33,14 +32,16 @@ export const metadata: Metadata = {
 
 export default function Organograma() {
   return (
-    <main id="main-content">
-      <HeroSecondary
-        imageUrl="/images/organograma/hero.jpg"
+    <main className="mt-[var(--header-height)]" id="main-content">
+      <PageHero
+        crumbs={[{ href: '/instituicao', label: 'A Instituição' }]}
+        current="Organograma"
+        intro="Estrutura organizacional e hierárquica do Centro Social da Freguesia de Casal Comba."
         title="Organograma"
       />
-      <SectionWrapper>
+      <div className="site-container">
         <Diagram />
-      </SectionWrapper>
+      </div>
     </main>
   )
 }

@@ -2,23 +2,28 @@ import { Image } from '@/types/Image'
 
 export const images: Image[] = [
   {
-    id: 1,
-    src: '/images/infancia/1.jpg',
-  },
-  {
+    alt: 'Parque infantil exterior com escorrega e baloiço',
     id: 2,
-    src: '/images/infancia/2.jpg',
+    src: '/images/infancia/galeria/2.webp',
   },
   {
-    id: 3,
-    src: '/images/infancia/3.jpg',
+    alt: 'Berçário com berço e cadeiras de refeição',
+    id: 1,
+    src: '/images/infancia/galeria/1.webp',
   },
   {
-    id: 4,
-    src: '/images/infancia/4.jpg',
-  },
-  {
+    alt: 'Sala de atividades com pufes e tapetes coloridos',
     id: 5,
-    src: '/images/infancia/5.jpg',
+    src: '/images/infancia/galeria/5.webp',
+  },
+  {
+    alt: 'Sala com mesa redonda e cadeiras',
+    id: 3,
+    src: '/images/infancia/galeria/3.webp',
+  },
+  {
+    alt: 'Recreio com escorrega e brinquedos de mola',
+    id: 4,
+    src: '/images/infancia/galeria/4.webp',
   },
 ]

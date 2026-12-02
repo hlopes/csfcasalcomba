@@ -86,25 +86,25 @@ export default function Header() {
       </a>
       <header
         className={cn(
-          'bg-background/95 supports-[backdrop-filter]:bg-background/85 fixed top-0 left-0 z-40 w-full border-t-[3px] border-t-[var(--band)] backdrop-blur-md transition-shadow duration-300',
+          'bg-background/95 supports-backdrop-filter:bg-background/85 fixed top-0 left-0 z-40 w-full border-t-3 xl:border-t-10 border-t-band backdrop-blur-md transition-shadow duration-300',
           scrolled &&
             'shadow-[0_6px_24px_-12px_rgba(31,32,51,0.18)] dark:shadow-[0_6px_24px_-12px_rgba(0,0,0,0.7)]'
         )}
       >
         <nav
           aria-label="Navegação principal"
-          className="site-container flex h-[calc(var(--header-height)-3px)] items-center justify-between gap-6"
+          className="site-container flex h-[calc(var(--header-height-3px))] xl:h-[calc(var(--header-height))] items-center justify-between gap-3 sm:gap-6"
         >
           <Link
-            className="text-primary group flex shrink-0 items-center gap-2.5 lg:gap-3"
+            className="text-primary group flex min-w-0 items-center gap-2 sm:gap-2.5 lg:gap-3"
             href="/"
             onClick={closeMenu}
           >
             <span
               aria-hidden="true"
-              className="logo-mark h-12 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-3 lg:h-14"
+              className="logo-mark h-10 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-3 sm:h-12 lg:h-14"
             />
-            <span className="font-display text-[0.6875rem] leading-[1.35] font-semibold tracking-[0.05em] uppercase max-[359px]:sr-only lg:text-[0.875rem] xl:text-[0.8125rem] 2xl:text-[0.875rem]">
+            <span className="font-display text-[0.625rem] leading-[1.35] font-semibold tracking-[0.03em] uppercase max-[339px]:sr-only min-[400px]:text-[0.6875rem] sm:tracking-[0.05em] lg:text-[0.875rem] xl:text-[0.8125rem] 2xl:text-[0.875rem]">
               <span className="block">Centro Social da Freguesia</span>{' '}
               <span className="block">de Casal Comba</span>
             </span>
@@ -121,36 +121,18 @@ export default function Header() {
             ))}
           </ul>
 
-          <div className="flex items-center gap-2 lg:gap-4">
-            {contactEntry && (
-              <Link
-                aria-current={contactActive ? 'page' : undefined}
-                className={cn(
-                  'font-display text-ink group hidden min-h-11 items-center gap-1.5 text-[0.8125rem] font-semibold tracking-[0.08em] whitespace-nowrap uppercase xl:inline-flex 2xl:tracking-[0.12em]',
-                  contactActive && 'text-primary'
-                )}
-                href={contactEntry.path ?? CONTACT_PATH}
-              >
-                <span className="decoration-primary underline decoration-2 underline-offset-[0.6em] transition-[text-underline-offset] duration-300 group-hover:underline-offset-[0.35em]">
-                  {contactEntry.title}
-                </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="text-primary size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </Link>
-            )}
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2 lg:gap-4">
             <ThemeToggler />
             <button
               aria-controls="mobile-navigation"
               aria-expanded={navigationOpen}
               aria-label={navigationOpen ? 'Fechar menu' : 'Abrir menu'}
-              className="font-display text-ink flex min-h-11 cursor-pointer items-center gap-3 pl-2 text-[0.8125rem] font-semibold tracking-[0.12em] uppercase xl:hidden"
+              className="font-display text-ink flex min-h-11 min-w-11 cursor-pointer items-center justify-end gap-3 text-[0.8125rem] font-semibold tracking-[0.12em] uppercase sm:pl-2 xl:hidden"
               onClick={toggleMenu}
               ref={toggleRef}
               type="button"
             >
-              <span aria-hidden="true">
+              <span aria-hidden="true" className="hidden sm:inline">
                 {navigationOpen ? 'Fechar' : 'Menu'}
               </span>
               <span aria-hidden="true" className="relative block h-3 w-6">

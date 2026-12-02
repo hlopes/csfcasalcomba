@@ -1,10 +1,9 @@
 import type { Metadata } from 'next'
-import { Suspense } from 'react'
 
-import InfanciaTabs from '@/app/infancia/InfanciaTabs'
-import HeroSecondary from '@/components/hero/HeroSecondary'
-import Slider from '@/components/slider/Slider'
+import CatlEnrolment from '@/app/infancia/CatlEnrolment'
+import ResponsesPage from '@/components/respostas/ResponsesPage'
 import { images } from '@/data/infancia/images-data'
+import { infanciaGroup } from '@/data/responses-data'
 
 export const metadata: Metadata = {
   description:
@@ -35,12 +34,13 @@ export const metadata: Metadata = {
 
 export default function Infancia() {
   return (
-    <main id="main-content">
-      <HeroSecondary imageUrl="/images/infancia/hero.avif" title="Infância" />
-      <Suspense>
-        <InfanciaTabs />
-      </Suspense>
-      <Slider images={images} />
-    </main>
+    <ResponsesPage
+      extras={{ catl: <CatlEnrolment /> }}
+      galleryDescription="As salas, o berçário e os recreios onde as crianças passam o dia."
+      group={infanciaGroup}
+      images={images}
+      intro="Respostas socioeducativas que acompanham as crianças dos 4 meses aos 12 anos, num ambiente seguro e próximo das famílias."
+      title="Infância"
+    />
   )
 }

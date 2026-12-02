@@ -1,4 +1,4 @@
-import { ArrowDown, Phone } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Phone } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -41,7 +41,11 @@ export default function HomeHero() {
               className="text-ink hover:text-primary decoration-primary inline-flex min-h-11 items-center text-sm font-semibold tracking-[0.08em] uppercase underline decoration-2 underline-offset-[0.5em] transition-colors"
               href="/contato"
             >
-              Contacto
+              <span>Contacto</span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="text-primary size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </Link>
           </div>
 

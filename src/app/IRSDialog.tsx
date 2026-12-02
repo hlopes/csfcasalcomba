@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import SectionWrapper from '@/components/section-wrapper/SectionWrapper'
 import {
   Dialog,
   DialogContent,
@@ -12,7 +11,7 @@ import { Separator } from '@/components/ui/separator'
 
 export default function IRSDialog() {
   return (
-    <SectionWrapper sectionClassName="p-0">
+    <section>
       <div className="flex flex-col justify-between gap-4 py-8 md:flex-row">
         <Dialog defaultOpen>
           <DialogContent className="xl:[&_svg]:stroke-primary h-auto max-h-[90dvh] rounded-xl p-0 xl:max-h-[760px] xl:max-w-[1200px] [&_svg]:stroke-white">
@@ -82,6 +81,6 @@ export default function IRSDialog() {
           </DialogContent>
         </Dialog>
       </div>
-    </SectionWrapper>
+    </section>
   )
 }

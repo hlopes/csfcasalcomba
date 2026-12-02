@@ -2,10 +2,10 @@ import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import type { HomeResponseGroup } from '@/data/home/responses-data'
+import type { SocialResponseGroup } from '@/data/responses-data'
 
 type HomeResponsesProps = {
-  groups: HomeResponseGroup[]
+  groups: SocialResponseGroup[]
 }
 
 export default function HomeResponses({ groups }: HomeResponsesProps) {

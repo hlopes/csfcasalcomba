@@ -1,6 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import type { ReactNode } from 'react'
 import { toast } from 'sonner'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -9,10 +8,6 @@ import { sendEmail } from '@/lib/mail'
 
 vi.mock('@/lib/mail', () => ({
   sendEmail: vi.fn(),
-}))
-
-vi.mock('@/components/animations/Animate', () => ({
-  default: ({ children }: { children: ReactNode }) => <>{children}</>,
 }))
 
 vi.mock('sonner', () => ({

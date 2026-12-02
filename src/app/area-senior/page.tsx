@@ -1,10 +1,8 @@
 import type { Metadata } from 'next'
-import { Suspense } from 'react'
 
-import AreaSeniorTabs from '@/app/area-senior/AreaSeniorTabs'
-import HeroSecondary from '@/components/hero/HeroSecondary'
-import Slider from '@/components/slider/Slider'
+import ResponsesPage from '@/components/respostas/ResponsesPage'
 import { images } from '@/data/area-senior/images-data'
+import { seniorGroup } from '@/data/responses-data'
 
 export const metadata: Metadata = {
   description:
@@ -35,15 +33,12 @@ export const metadata: Metadata = {
 
 export default function AreaSenior() {
   return (
-    <main id="main-content">
-      <HeroSecondary
-        imageUrl="/images/area-senior/hero.avif"
-        title="Área Sénior"
-      />
-      <Suspense>
-        <AreaSeniorTabs />
-      </Suspense>
-      <Slider images={images} />
-    </main>
+    <ResponsesPage
+      galleryDescription="Os quartos, as salas de convívio e os espaços adaptados da Área Sénior."
+      group={seniorGroup}
+      images={images}
+      intro="Apoio em casa, durante o dia ou em residência permanente, para que cada pessoa idosa mantenha a autonomia e a qualidade de vida."
+      title="Área Sénior"
+    />
   )
 }

@@ -6,7 +6,7 @@ import Contacts from '@/components/footer/Contacts'
 import FacebookIcon from '@/components/icons/FacebookIcon'
 import { menuData } from '@/data/menu-data'
 
-const EMAIL = 'csfcasalcomba@gmail.com'
+const EMAIL = 'csfcc.geral@csfcasalcomba.com'
 const MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=Centro+Social+da+Freguesia+de+Casal+Comba'
 
@@ -116,7 +116,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  <BookOpenIcon className="text-red-600 size-4" />
+                  <BookOpenIcon className="size-4 text-red-600" />
                   Livro de Reclamações
                 </a>
               </li>

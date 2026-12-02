@@ -1,3 +1,5 @@
+import { cn } from '@/lib/utils'
+
 const phoneGroups = [
   {
     numbers: ['933 573 804', '231 201 400'],
@@ -13,9 +15,18 @@ const phoneGroups = [
   },
 ]
 
-export default function Contacts() {
+type ContactsProps = {
+  className?: string
+}
+
+export default function Contacts({ className }: ContactsProps) {
   return (
-    <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-3 lg:grid-cols-3">
+    <dl
+      className={cn(
+        'grid gap-x-8 gap-y-5 sm:grid-cols-3 lg:grid-cols-3',
+        className
+      )}
+    >
       {phoneGroups.map(({ numbers, title }) => (
         <div key={title}>
           <dt className="text-ink mb-1 text-sm font-semibold">{title}</dt>
