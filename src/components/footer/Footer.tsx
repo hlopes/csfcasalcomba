@@ -26,7 +26,7 @@ export default function Footer() {
         <div className="flex flex-col gap-10 pb-14 lg:flex-row lg:items-end lg:justify-between lg:pb-20">
           <div className="max-w-2xl">
             <a
-              className="font-display text-ink hover:text-primary decoration-primary/40 hover:decoration-primary text-[clamp(1.5rem,4.2vw,3.25rem)] leading-tight font-light tracking-[-0.02em] break-all underline decoration-1 underline-offset-[0.25em] transition-colors sm:break-normal"
+              className="font-display text-ink hover:text-primary decoration-primary/40 hover:decoration-primary text-[clamp(1.4rem,4.2vw,3.25rem)] leading-tight font-light tracking-[-0.02em] break-all underline decoration-1 underline-offset-[0.25em] transition-colors sm:break-normal"
               href={`mailto:${EMAIL}`}
             >
               {EMAIL}
