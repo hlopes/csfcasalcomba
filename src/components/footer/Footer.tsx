@@ -1,52 +1,135 @@
-import Animate from '@/components/animations/Animate'
-import Address from '@/components/footer/Address'
+import { ArrowUpRight, BookOpenIcon } from 'lucide-react'
+import Image from 'next/image'
+import Link from 'next/link'
+
 import Contacts from '@/components/footer/Contacts'
-import Intro from '@/components/footer/Intro'
+import FacebookIcon from '@/components/icons/FacebookIcon'
+import { menuData } from '@/data/menu-data'
+
+const EMAIL = 'csfcc.geral@csfcasalcomba.com'
+const MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=Centro+Social+da+Freguesia+de+Casal+Comba'
+
+const siteLinks = menuData.flatMap((entry) =>
+  entry.submenu
+    ? entry.submenu.map((item) => ({ path: item.path, title: item.title }))
+    : [{ path: entry.path, title: entry.title }]
+)
+
+const headingClass =
+  'font-display text-ink mb-5 text-xl font-light tracking-[-0.01em]'
 
 export default function Footer() {
   return (
-    <footer className="border-stroke dark:bg-blacksection bg-background mt-12 border-t lg:mt-24">
-      <div className="max-w-c-1390 mx-auto px-4 md:px-8 2xl:px-0">
-        <div className="py-10 lg:py-16">
-          <div className="mb-10 flex flex-col justify-center gap-y-6 md:flex-row md:flex-wrap lg:grid lg:grid-cols-3 lg:gap-8">
-            <Animate className="mb-4 w-full lg:w-auto" duration={0.4}>
-              <Intro />
-            </Animate>
-            <Animate
-              className="w-full self-center md:w-1/2 lg:w-auto"
-              delay={0.05}
-              duration={0.4}
+    <footer className="bg-surface text-foreground mt-24 lg:mt-36">
+      <div className="site-container pt-16 lg:pt-24">
+        <div className="flex flex-col gap-10 pb-14 lg:flex-row lg:items-end lg:justify-between lg:pb-20">
+          <div className="max-w-2xl">
+            <a
+              className="font-display text-ink hover:text-primary decoration-primary/40 hover:decoration-primary text-[clamp(1.5rem,4.2vw,3.25rem)] leading-tight font-light tracking-[-0.02em] break-all underline decoration-1 underline-offset-[0.25em] transition-colors sm:break-normal"
+              href={`mailto:${EMAIL}`}
             >
-              <Address />
-            </Animate>
-            <Animate
-              className="w-full md:w-1/2 lg:w-auto"
-              delay={0.1}
-              duration={0.4}
-            >
-              <Contacts />
-            </Animate>
-          </div>
-          <Animate className="w-full" delay={0.15} duration={0.4}>
-            <iframe
-              allowFullScreen
-              height="300px"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3039.9211327361113!2d-8.467436687758754!3d40.36627307132859!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd23008a8966a3b1%3A0xf9b3b80f9569c790!2sCentro%20Social%20Da%20Freguesia%20De%20Casal%20Comba!5e0!3m2!1spt-PT!2spt!4v1745532090274!5m2!1spt-PT!2spt"
-              style={{ border: 0 }}
-              title="Localização do Centro Social da Freguesia de Casal Comba"
-              width="100%"
-            />
-          </Animate>
-        </div>
-        <div className="border-stroke dark:border-strokedark flex flex-col flex-wrap items-center justify-center gap-4 border-t py-8 lg:flex-row lg:gap-0">
-          <Animate delay={0.1}>
-            <p className="text-primary">
-              &copy; {new Date().getFullYear()} CSFCC. Todos os direitos
-              reservados.
+              {EMAIL}
+            </a>
+            <p className="mt-5 max-w-lg text-pretty">
+              O Centro Social da Freguesia de Casal Comba é uma Instituição
+              Particular de Solidariedade Social.
             </p>
-          </Animate>
+          </div>
+          <Link
+            className="border-border block w-24 shrink-0 lg:border-l lg:pl-10"
+            href="/"
+          >
+            <Image
+              alt="Centro Social da Freguesia de Casal Comba — início"
+              className="h-auto w-full"
+              height={153}
+              src="/images/logo/logo-small.png"
+              width={121}
+            />
+          </Link>
+        </div>
+
+        <div className="border-border grid gap-12 border-t py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-16">
+          <div className="lg:col-span-3">
+            <h2 className={headingClass}>Onde Estamos</h2>
+            <address className="not-italic">
+              Centro Social da Freguesia de Casal Comba
+              <br />
+              Rua da Portela, nº16
+              <br />
+              3050-151 Casal Comba
+            </address>
+            <a
+              className="text-primary group mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold"
+              href={MAPS_URL}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <span className="underline decoration-1 group-hover:decoration-2">
+                Ver no mapa
+              </span>
+              <ArrowUpRight aria-hidden="true" className="size-4" />
+              <span className="sr-only">(abre numa nova janela)</span>
+            </a>
+          </div>
+
+          <div className="lg:col-span-5">
+            <h2 className={headingClass}>Contactos</h2>
+            <Contacts />
+          </div>
+
+          <nav aria-label="Rodapé" className="lg:col-span-2">
+            <h2 className={headingClass}>Navegação</h2>
+            <ul className="space-y-1">
+              {siteLinks.map(({ path, title }) => (
+                <li key={path}>
+                  <Link
+                    className="hover:text-primary inline-flex min-h-9 items-center transition-colors"
+                    href={path ?? '/'}
+                  >
+                    {title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="lg:col-span-2">
+            <h2 className={headingClass}>Ligações</h2>
+            <ul className="space-y-1">
+              <li>
+                <a
+                  className="hover:text-primary inline-flex min-h-9 items-center gap-2 transition-colors"
+                  href="https://www.facebook.com/csfcasalcomba/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <FacebookIcon className="text-primary size-4" />
+                  Facebook
+                </a>
+              </li>
+              <li>
+                <a
+                  className="hover:text-primary inline-flex min-h-9 items-center gap-2 transition-colors"
+                  href="https://www.livroreclamacoes.pt/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <BookOpenIcon className="size-4 text-red-600" />
+                  Livro de Reclamações
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-border flex flex-col gap-2 border-t py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            &copy; {new Date().getFullYear()} CSFCC. Todos os direitos
+            reservados.
+          </p>
+          <p className="tabular-nums">NIF 503 247 367</p>
         </div>
       </div>
     </footer>

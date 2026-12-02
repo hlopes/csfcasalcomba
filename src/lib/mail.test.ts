@@ -12,7 +12,7 @@ vi.mock('next/headers', () => ({
   headers: headersMock,
 }))
 
-vi.mock('@/helper/rate-limiter', () => ({
+vi.mock('@/lib/rate-limiter', () => ({
   checkRateLimit: checkRateLimitMock,
 }))
 

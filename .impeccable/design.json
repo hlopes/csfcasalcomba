@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T12:00:00Z",
+  "title": "Design System: Centro Social da Freguesia de Casal Comba",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Casal Comba Teal", "canonical": "#0e7490", "tonalRamp": ["oklch(22% 0.04 220)", "oklch(32% 0.06 220)", "oklch(42% 0.08 220)", "oklch(52% 0.09 220)", "oklch(62% 0.1 220)", "oklch(73% 0.08 220)", "oklch(85% 0.045 220)", "oklch(95% 0.015 220)"] },
+      "primary-dark": { "role": "primary", "displayName": "Casal Comba Teal (dark theme)", "canonical": "#22b8d4", "tonalRamp": ["oklch(25% 0.05 215)", "oklch(36% 0.07 215)", "oklch(48% 0.09 215)", "oklch(60% 0.11 215)", "oklch(72% 0.12 215)", "oklch(81% 0.09 215)", "oklch(89% 0.05 215)", "oklch(96% 0.02 215)"] },
+      "primary-foreground": { "role": "primary", "displayName": "On Teal", "canonical": "oklch(0.985 0 0)" },
+      "primary-foreground-dark": { "role": "primary", "displayName": "On Teal (dark theme)", "canonical": "oklch(0.205 0 0)" },
+      "band": { "role": "primary", "displayName": "Deep Band Teal", "canonical": "#0e7490", "tonalRamp": ["oklch(22% 0.04 220)", "oklch(32% 0.06 220)", "oklch(42% 0.08 220)", "oklch(52% 0.09 220)", "oklch(62% 0.1 220)", "oklch(73% 0.08 220)", "oklch(85% 0.045 220)", "oklch(95% 0.015 220)"] },
+      "band-dark": { "role": "primary", "displayName": "Deep Band Teal (dark theme)", "canonical": "#0e5e74" },
+      "on-band": { "role": "neutral", "displayName": "On Band White", "canonical": "#ffffff" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1f2033", "tonalRamp": ["oklch(15% 0.03 280)", "oklch(25% 0.035 280)", "oklch(35% 0.035 280)", "oklch(46% 0.03 280)", "oklch(58% 0.025 280)", "oklch(70% 0.02 280)", "oklch(84% 0.012 280)", "oklch(95% 0.005 280)"] },
+      "ink-dark": { "role": "neutral", "displayName": "Ink (dark theme)", "canonical": "#f4f4f5" },
+      "foreground": { "role": "neutral", "displayName": "Slate", "canonical": "#52536b", "tonalRamp": ["oklch(18% 0.025 280)", "oklch(28% 0.03 280)", "oklch(38% 0.035 280)", "oklch(46% 0.035 280)", "oklch(58% 0.03 280)", "oklch(70% 0.02 280)", "oklch(84% 0.012 280)", "oklch(95% 0.005 280)"] },
+      "foreground-dark": { "role": "neutral", "displayName": "Slate (dark theme)", "canonical": "#cccccc" },
+      "background": { "role": "neutral", "displayName": "Cream Paper", "canonical": "#faf7f2", "tonalRamp": ["oklch(20% 0.008 80)", "oklch(32% 0.01 80)", "oklch(45% 0.012 80)", "oklch(58% 0.014 80)", "oklch(70% 0.014 80)", "oklch(82% 0.012 80)", "oklch(92% 0.01 80)", "oklch(97.6% 0.007 80)"] },
+      "background-dark": { "role": "neutral", "displayName": "Night Ground", "canonical": "#121212" },
+      "surface": { "role": "neutral", "displayName": "Linen", "canonical": "#f2ede4", "tonalRamp": ["oklch(20% 0.01 80)", "oklch(32% 0.012 80)", "oklch(45% 0.014 80)", "oklch(58% 0.016 80)", "oklch(70% 0.016 80)", "oklch(82% 0.014 80)", "oklch(90% 0.012 80)", "oklch(94.5% 0.012 80)"] },
+      "surface-dark": { "role": "neutral", "displayName": "Linen (dark theme)", "canonical": "#1a1a1a" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "oklch(0.922 0 0)" },
+      "hairline-dark": { "role": "neutral", "displayName": "Hairline (dark theme)", "canonical": "oklch(1 0 0 / 10%)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The page H1 only; one word may switch to Teal at weight 400." },
+      "headline": { "displayName": "Headline", "purpose": "Every section H2, on cream and on Band." },
+      "title": { "displayName": "Title", "purpose": "Group headings (Infância, Área Sénior)." },
+      "title-sm": { "displayName": "Title small", "purpose": "Card titles; acronym after a middle dot in Teal 300." },
+      "body-lead": { "displayName": "Body lead", "purpose": "The paragraph under a heading, capped near 28-36rem." },
+      "body": { "displayName": "Body", "purpose": "All running text, lists, footer." },
+      "label": { "displayName": "Label", "purpose": "Uppercase tracked names of data fields (dt, field names). Never a kicker." },
+      "nav": { "displayName": "Nav", "purpose": "Desktop menu entries and the mobile Menu button (600)." },
+      "button": { "displayName": "Button", "purpose": "Primary and inverse buttons and the caps underline link." }
+    },
+    "shadows": [
+      { "name": "teal-glow", "value": "0 10px 24px -12px color-mix(in oklab, var(--primary) 70%, transparent)", "purpose": "Primary button at rest; hover 0 16px 30px -14px at 80%." },
+      { "name": "header-lift", "value": "0 6px 24px -12px rgba(31,32,51,0.18)", "purpose": "Header after scrolling past 8px; dark theme uses black at 70%." },
+      { "name": "panel-float", "value": "0 18px 40px -18px rgba(31,32,51,0.25)", "purpose": "Desktop submenu panel; dark theme uses black at 80%." },
+      { "name": "tile-hover", "value": "0 14px 28px -18px rgba(31,32,51,0.35)", "purpose": "Partner logo tile on hover, with a 2px lift." },
+      { "name": "badge-float", "value": "0 20px 40px -20px rgba(14,116,144,0.7)", "purpose": "IPSS badge overlapping the facade photo." },
+      { "name": "cutout-drop", "value": "drop-shadow(0 30px 40px rgba(31,32,51,0.18))", "purpose": "Isometric building diorama only (filter); dark theme uses black at 55%." }
+    ],
+    "motion": [
+      { "name": "rise-in", "value": "rise-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both", "purpose": "One-time entrance for hero elements: from 14px below, 6px blur, transparent. Stagger ~100ms (0/120/150/220/320ms); the diorama takes 1.2s." },
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Entrance and image zoom curve." },
+      { "name": "hover", "value": "300ms", "purpose": "Colour, 2px lift, arrow nudges, underline offset changes." },
+      { "name": "image-zoom", "value": "700ms, scale 1.04", "purpose": "Response card image on card hover." },
+      { "name": "reduced-motion", "value": "0.01ms", "purpose": "All animation and transition durations collapse under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "2xl", "value": "1536px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action per view: Teal fill, uppercase, trailing arrow, teal glow.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#respostas\">Conhecer as respostas sociais<svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 28px; border-radius: 8px; background: var(--primary, #0e7490); color: var(--primary-foreground, #fbfbfb); font-family: var(--font-source, 'Source Sans 3'), sans-serif; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--primary, #0e7490) 70%, transparent); transition: transform 300ms, box-shadow 300ms; } .ds-btn-primary svg { transition: transform 300ms; } .ds-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px color-mix(in oklab, var(--primary, #0e7490) 80%, transparent); } .ds-btn-primary:hover svg { transform: translateY(2px); } .ds-btn-primary:focus-visible { outline: 3px solid var(--primary, #0e7490); outline-offset: 2px; }"
+    },
+    {
+      "name": "Inverse Button",
+      "kind": "button",
+      "refersTo": "button-inverse",
+      "description": "White button with Band text, used only on the Band panel.",
+      "html": "<div class=\"ds-band-demo\"><a class=\"ds-btn-inverse\" href=\"#\">Tornar-se Sócio<svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></div>",
+      "css": ".ds-band-demo { background: var(--band, #0e7490); padding: 24px; border-radius: 16px; } .ds-btn-inverse { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 28px; border-radius: 8px; background: #fff; color: var(--band, #0e7490); font-family: var(--font-source, 'Source Sans 3'), sans-serif; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: transform 300ms; } .ds-btn-inverse svg { transition: transform 300ms; } .ds-btn-inverse:hover { transform: translateY(-2px); } .ds-btn-inverse:hover svg { transform: translateX(4px); } .ds-btn-inverse:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Arrow Link",
+      "kind": "custom",
+      "refersTo": "link-arrow",
+      "description": "The standard onward link: Teal, thin underline that thickens on hover, sliding arrow.",
+      "html": "<a class=\"ds-link-arrow\" href=\"#\"><span>Conhecer a instituição</span><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-link-arrow { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--primary, #0e7490); font-family: var(--font-source, 'Source Sans 3'), sans-serif; font-weight: 600; text-decoration: none; } .ds-link-arrow span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } .ds-link-arrow svg { transition: transform 300ms; } .ds-link-arrow:hover span { text-decoration-thickness: 2px; } .ds-link-arrow:hover svg { transform: translateX(4px); } .ds-link-arrow:focus-visible { outline: 3px solid var(--primary, #0e7490); outline-offset: 2px; }"
+    },
+    {
+      "name": "Caps Underline Link",
+      "kind": "custom",
+      "refersTo": "link-underline-caps",
+      "description": "The quiet partner of the primary button: Ink caps over a 2px Teal underline.",
+      "html": "<a class=\"ds-link-caps\" href=\"#\">Contacto</a>",
+      "css": ".ds-link-caps { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink, #1f2033); font-family: var(--font-source, 'Source Sans 3'), sans-serif; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: underline; text-decoration-color: var(--primary, #0e7490); text-decoration-thickness: 2px; text-underline-offset: 0.5em; transition: color 300ms; } .ds-link-caps:hover { color: var(--primary, #0e7490); } .ds-link-caps:focus-visible { outline: 3px solid var(--primary, #0e7490); outline-offset: 2px; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Translucent cream header with 3px Band bar, dot-separated caps entries and the underlined Contacto.",
+      "html": "<nav class=\"ds-nav\"><ul><li><a href=\"#\">A Instituição</a></li><li><a href=\"#\" aria-current=\"page\">Respostas Sociais</a></li><li><a href=\"#\">Documentos</a></li></ul><a class=\"ds-nav-contact\" href=\"#\"><span>Contacto</span><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 20px; height: 64px; border-top: 3px solid var(--band, #0e7490); background: color-mix(in oklab, var(--background, #faf7f2) 85%, transparent); backdrop-filter: blur(12px); font-family: var(--font-display-sans, 'Lexend'), sans-serif; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink, #1f2033); } .ds-nav ul { display: flex; align-items: center; list-style: none; margin: 0; padding: 0; } .ds-nav li + li::before { content: ''; display: inline-block; width: 4px; height: 4px; margin: 0 16px; border-radius: 9999px; vertical-align: middle; background: color-mix(in oklab, var(--primary, #0e7490) 60%, transparent); } .ds-nav a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; transition: color 300ms; } .ds-nav a:hover, .ds-nav a[aria-current='page'] { color: var(--primary, #0e7490); } .ds-nav-contact { gap: 6px; font-weight: 600; } .ds-nav-contact span { text-decoration: underline; text-decoration-color: var(--primary, #0e7490); text-decoration-thickness: 2px; text-underline-offset: 0.6em; transition: text-underline-offset 300ms; } .ds-nav-contact svg { color: var(--primary, #0e7490); transition: transform 300ms; } .ds-nav-contact:hover span { text-underline-offset: 0.35em; } .ds-nav-contact:hover svg { transform: translate(2px, -2px); } .ds-nav a:focus-visible { outline: 3px solid var(--primary, #0e7490); outline-offset: 2px; }"
+    },
+    {
+      "name": "Value Chip",
+      "kind": "chip",
+      "refersTo": "chip-value",
+      "description": "Static hairline-outlined pill for listed values.",
+      "html": "<ul class=\"ds-chips\"><li>Solidariedade</li><li>Respeito</li><li>Transparência</li></ul>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; } .ds-chips li { border: 1px solid var(--border, oklch(0.922 0 0)); border-radius: 9999px; padding: 6px 14px; color: var(--ink, #1f2033); font-family: var(--font-source, 'Source Sans 3'), sans-serif; font-size: 0.875rem; }"
+    },
+    {
+      "name": "Response Card",
+      "kind": "card",
+      "refersTo": "card-response-media",
+      "description": "Frameless card: 4:3 linen image well, small Lexend title with Teal acronym, field-labelled details, Saber mais arrow.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card-media\"><span class=\"ds-card-badge\">Inscrições abertas</span></div><h4 class=\"ds-card-title\">Centro de Atividades de Tempos Livres <span>· CATL</span></h4><dl class=\"ds-card-dl\"><div><dt>Para quem</dt><dd>Crianças dos 6 aos 12 anos</dd></div><div><dt>Horário</dt><dd>Dias úteis, 7h30 às 19h00</dd></div></dl><span class=\"ds-card-more\">Saber mais<svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></a>",
+      "css": ".ds-card { display: flex; flex-direction: column; max-width: 320px; color: var(--foreground, #52536b); text-decoration: none; border-radius: 16px; font-family: var(--font-source, 'Source Sans 3'), sans-serif; } .ds-card-media { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--surface, #f2ede4); transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-card-badge { position: absolute; top: 12px; left: 12px; border-radius: 9999px; padding: 6px 12px; font-size: 0.75rem; font-weight: 600; color: var(--ink, #1f2033); background: color-mix(in oklab, var(--background, #faf7f2) 92%, transparent); backdrop-filter: blur(4px); } .ds-card-title { margin: 20px 0 0; font-family: var(--font-display-sans, 'Lexend'), sans-serif; font-size: 1.25rem; font-weight: 400; line-height: 1.375; color: var(--ink, #1f2033); } .ds-card-title span { color: var(--primary, #0e7490); font-weight: 300; white-space: nowrap; } .ds-card-dl { margin: 16px 0 0; font-size: 0.9375rem; line-height: 1.375; } .ds-card-dl div + div { margin-top: 12px; } .ds-card-dl dt { color: var(--ink, #1f2033); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; } .ds-card-dl dd { margin: 2px 0 0; } .ds-card-more { display: inline-flex; align-items: center; gap: 8px; padding-top: 20px; color: var(--primary, #0e7490); font-size: 0.875rem; font-weight: 600; } .ds-card-more svg { transition: transform 300ms; } .ds-card:hover .ds-card-media { transform: scale(1.02); } .ds-card:hover .ds-card-more svg { transform: translateX(4px); } .ds-card:focus-visible { outline: 3px solid var(--primary, #0e7490); outline-offset: 4px; }"
+    },
+    {
+      "name": "Fact Row",
+      "kind": "custom",
+      "refersTo": "fact-row",
+      "description": "Hairline-topped definition list closing the hero: tracked label above a Lexend Light value, cells split by vertical hairlines.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Infância</dt><dd>Dos 4 meses aos 12 anos</dd></div><div><dt>Área Sénior</dt><dd>A partir dos 65 anos</dd></div><div><dt>Estrutura Residencial</dt><dd>Todos os dias, 24 horas</dd></div></dl>",
+      "css": ".ds-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: 1px solid var(--border, oklch(0.922 0 0)); font-family: var(--font-source, 'Source Sans 3'), sans-serif; color: var(--foreground, #52536b); } .ds-facts div { padding: 24px 16px 24px 24px; border-left: 1px solid var(--border, oklch(0.922 0 0)); } .ds-facts div:first-child { border-left: 0; padding-left: 0; } .ds-facts dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; } .ds-facts dd { margin: 8px 0 0; font-family: var(--font-display-sans, 'Lexend'), sans-serif; font-size: 1.125rem; font-weight: 300; line-height: 1.375; color: var(--ink, #1f2033); }"
+    },
+    {
+      "name": "Band Panel",
+      "kind": "card",
+      "refersTo": "band-panel",
+      "description": "The one solid teal field per page: membership call with light headline, white body and a corner ring motif.",
+      "html": "<div class=\"ds-band\"><span class=\"ds-band-ring\" aria-hidden=\"true\"></span><span class=\"ds-band-disc\" aria-hidden=\"true\"></span><h2>Ajude-nos a crescer</h2><p>Os sócios são fundamentais para a dinâmica e crescimento da nossa instituição.</p></div>",
+      "css": ".ds-band { position: relative; overflow: hidden; border-radius: 32px; padding: 48px; background: var(--band, #0e7490); color: #fff; font-family: var(--font-source, 'Source Sans 3'), sans-serif; } .ds-band h2 { position: relative; margin: 0; font-family: var(--font-display-sans, 'Lexend'), sans-serif; font-size: clamp(2.25rem, 4vw, 3.25rem); font-weight: 300; line-height: 1.08; letter-spacing: -0.025em; } .ds-band p { position: relative; margin: 20px 0 0; max-width: 36rem; font-size: 1.125rem; line-height: 1.625; color: rgba(255,255,255,0.9); } .ds-band-ring { position: absolute; top: -96px; right: -80px; width: 320px; height: 320px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.2); } .ds-band-disc { position: absolute; top: -40px; right: -24px; width: 224px; height: 224px; border-radius: 9999px; background: rgba(255,255,255,0.06); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Open Door on Rua da Portela",
+    "overview": "A quiet, airy system for a real local institution. The ground is warm cream paper, the text is slate, and a single teal does every job an accent has to do. Content carries the page: the building itself, the six respostas sociais with their ages and hours, and the people to call. Display type is large and light (Lexend 300), body type is plain and legible (Source Sans 3), and structure comes from generous vertical space and hairline rules rather than boxes, fills or shadows.\n\nThe system replaces the previous look, a dark full-bleed video hero with an overlaid slogan followed by alternating image/text feature blocks. That look is rejected, not retired: do not bring it back on any page. The page should read like a well-kept noticeboard: calm, factual, easy for an older reader on a phone.\n\nScope: the homepage (`/`), the site-wide header and footer, and the theme toggle carry this system. The inner pages (A Instituição, Infância, Área Sénior, Projetos e Parcerias, Documentos, Organograma, Contacto, 404) are **not yet migrated**: they still use the older HeroSecondary, SectionWrapper and Tabs components and the legacy tokens. Migrate them toward this document; do not copy their styling into new work.",
+    "keyCharacteristics": [
+      "Cream ground, slate text, teal as the only UI accent, in light and dark themes.",
+      "Lexend Light at large sizes; Source Sans 3 for everything read at length.",
+      "Hairline rules and whitespace instead of cards with borders and shadows.",
+      "One organic geometric motif: a tinted disc or soft-cornered image with a thin offset outline ring.",
+      "Small uppercase tracked labels name data fields, never decorate headings.",
+      "Gentle, one-time rise-in motion; all hovers are small and 300ms."
+    ],
+    "rules": [
+      { "name": "The One Teal Rule", "body": "Teal is the only UI accent hue. Colour in imagery (the building's red and yellow walls, partner logos) is content, never borrowed for UI.", "section": "colors" },
+      { "name": "The Band Is Rare Rule", "body": "A solid teal field appears at most once per page as a panel (the membership call), plus the header's 3px bar and small floating badges. Never alternate teal bands with cream sections.", "section": "colors" },
+      { "name": "The Light Display Rule", "body": "Headings at 1.875rem and above are Lexend 300. Weight never carries hierarchy at display sizes; size and space do.", "section": "typography" },
+      { "name": "The Label Names Data Rule", "body": "Small uppercase tracked text labels a value that follows it (a dt, a field name, a list name). It never sits above a heading as a kicker or eyebrow.", "section": "typography" },
+      { "name": "The Phone Numbers Are Numbers Rule", "body": "Phone numbers, NIF and other figures use tabular numerals; the hero phone is set in Lexend at 1.25rem.", "section": "typography" },
+      { "name": "The Flat At Rest Rule", "body": "Cards, image wells, chips and sections carry no shadow at rest. A shadow means the thing floats (header on scroll, submenu, badge, diorama) or answers a hover.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep Teal as the only UI accent and use the brighter dark-mode Teal on dark grounds.",
+      "Do set every heading of 1.875rem and above in Lexend 300, with negative tracking.",
+      "Do separate sections with space (112/160px) and separate items with 1px hairlines.",
+      "Do use the arrow link for onward navigation and keep to one primary button per view.",
+      "Do give every interactive element a 44px minimum target and the 3px Teal focus ring.",
+      "Do use the building (the facade photo or the isometric diorama) as the page's imagery anchor.",
+      "Do design both themes: every colour above has a dark counterpart."
+    ],
+    "donts": [
+      "Don't bring back the dark full-bleed video hero with an overlaid slogan, or alternating image/text feature blocks.",
+      "Don't introduce a second accent hue, or pull UI colours from photographs and logos.",
+      "Don't put kickers or eyebrows above headings; uppercase labels name data only.",
+      "Don't wrap content in bordered, shadowed cards; cards are frameless and flat at rest.",
+      "Don't use bold display weights for large headings.",
+      "Don't use the legacy tokens kept for unmigrated pages (the solid-N shadows, black/blacksection/stroke/alabaster/hoverdark colours, chart and sidebar palettes) in new work."
+    ]
+  }
+}

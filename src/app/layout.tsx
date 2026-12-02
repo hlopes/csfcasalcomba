@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import { MotionConfig } from 'motion/react'
 import { ThemeProvider } from 'next-themes'
 import { Lexend, Source_Sans_3 } from 'next/font/google'
 
@@ -14,6 +13,7 @@ import Footer from '@/components/footer/Footer'
 import Header from '@/components/header/Header'
 import ExternalLinksMenu from '@/components/external-links-menu/ExternalLinksMenu'
 import JsonLd from '@/components/json-ld/JsonLd'
+import ScrollReveal from '@/components/scroll-reveal/ScrollReveal'
 import ScrollToTop from '@/components/scroll-to-top/ScrollToTop'
 import { Toaster } from '@/components/ui/sonner'
 
@@ -23,7 +23,7 @@ import { Toaster } from '@/components/ui/sonner'
 const display = Lexend({
   subsets: ['latin'],
   variable: '--font-display-sans',
-  weight: ['400', '600', '700'],
+  weight: ['300', '400', '600', '700'],
 })
 
 const source = Source_Sans_3({
@@ -82,23 +82,22 @@ export default function RootLayout({ children }: RootLayoutProps) {
         id="scrollable"
       >
         <JsonLd />
-        <MotionConfig reducedMotion="user">
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="light"
-            disableTransitionOnChange
-            enableSystem
-          >
-            <Header />
-            {children}
-            <Footer />
-            <ScrollToTop />
-            <ExternalLinksMenu />
-            {/* TODO: Re-enable when IRS campaign is active again */}
-            {/* <IRSDialog /> */}
-            <Toaster richColors />
-          </ThemeProvider>
-        </MotionConfig>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          disableTransitionOnChange
+          enableSystem
+        >
+          <Header />
+          {children}
+          <Footer />
+          <ScrollReveal />
+          <ScrollToTop />
+          <ExternalLinksMenu />
+          {/* TODO: Re-enable when IRS campaign is active again */}
+          {/* <IRSDialog /> */}
+          <Toaster richColors />
+        </ThemeProvider>
         <Analytics />
         <SpeedInsights />
       </body>

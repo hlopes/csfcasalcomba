@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import SectionWrapper from '@/components/section-wrapper/SectionWrapper'
 import {
   Dialog,
   DialogContent,
@@ -8,11 +7,10 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { Separator } from '@/components/ui/separator'
 
 export default function IRSDialog() {
   return (
-    <SectionWrapper sectionClassName="p-0">
+    <section>
       <div className="flex flex-col justify-between gap-4 py-8 md:flex-row">
         <Dialog defaultOpen>
           <DialogContent className="xl:[&_svg]:stroke-primary h-auto max-h-[90dvh] rounded-xl p-0 xl:max-h-[760px] xl:max-w-[1200px] [&_svg]:stroke-white">
@@ -71,7 +69,7 @@ export default function IRSDialog() {
                       className="h-auto w-full object-contain"
                     />
                   </div>
-                  <Separator className="hidden xl:block" />
+                  <hr className="border-border hidden xl:block" />
                   <p className="fade-in text-primary py-11 text-center text-xl leading-relaxed font-semibold delay-5">
                     No quadro 11 do Modelo 3 da declaração de IRS, selecione a
                     opção para consignar o IRS
@@ -82,6 +80,6 @@ export default function IRSDialog() {
           </DialogContent>
         </Dialog>
       </div>
-    </SectionWrapper>
+    </section>
   )
 }

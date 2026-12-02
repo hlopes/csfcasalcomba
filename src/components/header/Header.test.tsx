@@ -30,10 +30,10 @@ describe('Header', () => {
       screen.getByRole('link', { name: 'Saltar para o conteúdo principal' })
     ).toHaveAttribute('href', '#main-content')
     expect(
-      screen.getByAltText(
-        'Logótipo do Centro Social da Freguesia de Casal Comba'
-      )
-    ).toBeInTheDocument()
+      screen.getByRole('link', {
+        name: 'Centro Social da Freguesia de Casal Comba',
+      })
+    ).toHaveAttribute('href', '/')
     expect(
       screen.getByRole('navigation', { name: 'Navegação principal' })
     ).toBeInTheDocument()

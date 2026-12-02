@@ -1,58 +1,47 @@
-import { Mail, Phone } from 'lucide-react'
-import Link from 'next/link'
+import { cn } from '@/lib/utils'
 
-export default function Contacts() {
+const phoneGroups = [
+  {
+    numbers: ['933 573 804', '231 201 400'],
+    title: 'Gabinete Técnico',
+  },
+  {
+    numbers: ['933 573 804', '231 201 401'],
+    title: 'Creche',
+  },
+  {
+    numbers: ['934 580 002'],
+    title: 'CATL',
+  },
+]
+
+type ContactsProps = {
+  className?: string
+}
+
+export default function Contacts({ className }: ContactsProps) {
   return (
-    <div className="text-center lg:pl-8">
-      <ul className="mb-4">
-        <li>
-          <h4 className="text-primary mb-2">Email</h4>
-        </li>
-        <li>
-          <Link
-            className="flex items-center justify-center gap-2"
-            href="mailto:csfcasalcomba@gmail.com"
-          >
-            <Mail className="h-4 w-4" />
-            <span>csfcasalcomba@gmail.com</span>
-          </Link>
-        </li>
-      </ul>
-      <ul className="mb-4">
-        <li>
-          <h4 className="text-primary mb-2">Gabinete Técnico</h4>
-        </li>
-        <li className="flex items-center justify-center gap-2">
-          <Phone className="h-4 w-4" />
-          <Link href="tel:933573804">933 573 804</Link>
-        </li>
-        <li className="flex items-center justify-center gap-2">
-          <Phone className="h-4 w-4" />
-          <Link href="tel:231201400">231 201 400</Link>
-        </li>
-      </ul>
-      <ul className="mb-4">
-        <li>
-          <h4 className="text-primary mb-2">CATL</h4>
-        </li>
-        <li className="flex items-center justify-center gap-2">
-          <Phone className="h-4 w-4" />
-          <Link href="tel:934580002">934 580 002</Link>
-        </li>
-      </ul>
-      <ul className="mb-4">
-        <li>
-          <h4 className="text-primary mb-2">Creche</h4>
-        </li>
-        <li className="flex items-center justify-center gap-2">
-          <Phone className="h-4 w-4" />
-          <Link href="tel:933573804">933 573 804</Link>
-        </li>
-        <li className="flex items-center justify-center gap-2">
-          <Phone className="h-4 w-4" />
-          <Link href="tel:231201401">231 201 401</Link>
-        </li>
-      </ul>
-    </div>
+    <dl
+      className={cn(
+        'grid gap-x-8 gap-y-5 sm:grid-cols-3 lg:grid-cols-3',
+        className
+      )}
+    >
+      {phoneGroups.map(({ numbers, title }) => (
+        <div key={title}>
+          <dt className="text-ink mb-1 text-sm font-semibold">{title}</dt>
+          {numbers.map((number) => (
+            <dd key={number}>
+              <a
+                className="hover:text-primary inline-flex min-h-9 items-center tabular-nums transition-colors"
+                href={`tel:+351${number.replaceAll(' ', '')}`}
+              >
+                {number}
+              </a>
+            </dd>
+          ))}
+        </div>
+      ))}
+    </dl>
   )
 }
