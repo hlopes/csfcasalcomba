@@ -4,7 +4,7 @@ import { headers } from 'next/headers'
 import { Resend } from 'resend'
 
 import MailTemplate from '@/components/mail-template/MailTemplate'
-import { checkRateLimit } from '@/helper/rate-limiter'
+import { checkRateLimit } from '@/lib/rate-limiter'
 import { contactSchema } from '@/lib/contact-schema'
 
 // ---------------------------------------------------------------------------

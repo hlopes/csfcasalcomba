@@ -1,6 +1,10 @@
 import Image from 'next/image'
 
-import type { Image as GalleryImage } from '@/types/Image'
+export type GalleryImage = {
+  alt?: string
+  id: number
+  src: string
+}
 
 import SectionHeading from '@/components/page/SectionHeading'
 import { cn } from '@/lib/utils'

@@ -94,13 +94,11 @@ csfcasalcomba/
 ├── public/               # Static assets
 ├── src/
 │   ├── app/              # Next.js App Router pages, layouts and global styles
-│   ├── components/       # Reusable components, one folder per type
+│   ├── components/       # Components shared across routes, one folder per type
 │   │   ├── mail-template/ # React Email templates
 │   │   └── ui/           # UI primitives (e.g., buttons, inputs)
-│   ├── data/             # Structured site content
-│   ├── helper/           # Server-side helpers (e.g., rate limiting)
-│   ├── lib/              # Library functions and utilities
-│   └── types/            # TypeScript type definitions
+│   ├── data/             # Structured site content and its types
+│   └── lib/              # Utilities and server code (mail, rate limiting)
 ├── package-lock.json     # npm lockfile
 ├── components.json       # Shadcn UI components configuration
 ├── commitlint.config.js  # Commitlint configuration
@@ -117,11 +115,10 @@ csfcasalcomba/
 
 This project utilizes the Next.js App Router, which enables a file-system-based routing mechanism and allows for the easy creation of layouts, pages, and components. The architecture is designed to be modular and scalable, with a clear separation of concerns.
 
-- **`src/app`**: Contains all the routes and pages of the application.
-- **`src/components`**: Home to all reusable components, one folder per component type, alongside the `ui` primitives and `mail-template` email templates.
-- **`src/data`**: Structured content used by the pages.
-- **`src/helper`**: Server-side helpers, such as rate limiting.
-- **`src/lib`**: Includes utility functions, API clients, and other library code.
+- **`src/app`**: Contains all the routes and pages of the application, plus components used by a single route.
+- **`src/components`**: Components shared by more than one route, one folder per component type, alongside the `ui` primitives and `mail-template` email templates.
+- **`src/data`**: Structured content used by the pages, with each content type exported from its data file.
+- **`src/lib`**: Utility functions and server code, such as sending mail and rate limiting.
 
 ## 🎨 Styling
 

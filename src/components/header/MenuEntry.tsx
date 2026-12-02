@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 
-import type { MenuEntry } from '@/types/MenuEntry'
+import type { MenuEntry } from '@/data/menu-data'
 
 import { cn } from '@/lib/utils'
 

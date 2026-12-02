@@ -1,4 +1,10 @@
-import type { MenuEntry } from '@/types/MenuEntry'
+export type MenuEntry = {
+  id: number
+  newTab: boolean
+  path?: string
+  submenu?: MenuEntry[]
+  title: string
+}
 
 export const menuData: MenuEntry[] = [
   {

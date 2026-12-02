@@ -146,7 +146,7 @@ A quiet, airy system for a real local institution. The ground is warm cream pape
 
 The system replaces the previous look, a dark full-bleed video hero with an overlaid slogan followed by alternating image/text feature blocks. That look is rejected, not retired: do not bring it back on any page. The page should read like a well-kept noticeboard: calm, factual, easy for an older reader on a phone.
 
-Scope: the homepage (`/`), the site-wide header and footer, and the theme toggle carry this system. The inner pages (A Instituição, Infância, Área Sénior, Projetos e Parcerias, Documentos, Organograma, Contacto, 404) are **not yet migrated**: they still use the older HeroSecondary, SectionWrapper and Tabs components and the legacy tokens. Migrate them toward this document; do not copy their styling into new work.
+Scope: the homepage (`/`), the site-wide header and footer, and the theme toggle carry this system. The inner pages (A Instituição, Infância, Área Sénior, Projetos e Parcerias, Documentos, Organograma, Contacto, 404) use the same system through the shared components described under Inner Pages.
 
 **Key Characteristics:**
 
@@ -155,7 +155,7 @@ Scope: the homepage (`/`), the site-wide header and footer, and the theme toggle
 - Hairline rules and whitespace instead of cards with borders and shadows.
 - One organic geometric motif: a tinted disc or soft-cornered image with a thin offset outline ring.
 - Small uppercase tracked labels name data fields, never decorate headings.
-- Gentle, one-time rise-in motion; all hovers are small and 300ms.
+- Gentle, one-time motion: heroes rise in on load and section content fades up once as it scrolls into view; all hovers are small and 300ms.
 
 ## Colors
 
@@ -304,7 +304,7 @@ The cut-out isometric illustration of the building sits over the tinted Teal dis
 
 - **Rise in:** 0.9s, `cubic-bezier(0.16, 1, 0.3, 1)`, from 14px below, 6px blur and transparent. Plays once on load for hero elements, staggered by roughly 100ms (0, 120, 150, 220, 320ms); the diorama takes 1.2s.
 - **Hover:** 300ms for colour, lift and arrow nudges; 700ms for image zoom with the same curve.
-- **Reduced motion:** every animation and transition collapses to near-zero, and Motion components respect the user setting.
+- **Reduced motion:** every animation and transition collapses to near-zero, and the scroll fade-in is skipped entirely.
 
 ## Do's and Don'ts
 
@@ -325,4 +325,3 @@ The cut-out isometric illustration of the building sits over the tinted Teal dis
 - **Don't** put kickers or eyebrows above headings; uppercase labels name data only.
 - **Don't** wrap content in bordered, shadowed cards; cards are frameless and flat at rest.
 - **Don't** use bold display weights for large headings.
-- **Don't** use the legacy tokens kept for unmigrated pages (the solid-N shadows, black/blacksection/stroke/alabaster/hoverdark colours, chart and sidebar palettes) in new work.

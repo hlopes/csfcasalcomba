@@ -1,6 +1,6 @@
-import { Image } from '@/types/Image'
+import type { GalleryImage } from '@/components/respostas/PhotoGallery'
 
-export const images: Image[] = [
+export const images: GalleryImage[] = [
   {
     alt: 'Parque infantil exterior com escorrega e baloiço',
     id: 2,

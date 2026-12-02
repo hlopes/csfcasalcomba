@@ -1,6 +1,6 @@
-import { Image } from '@/types/Image'
+import type { GalleryImage } from '@/components/respostas/PhotoGallery'
 
-export const images: Image[] = [
+export const images: GalleryImage[] = [
   {
     alt: 'Sala de convívio com mesa de jogo e cadeirões',
     id: 2,

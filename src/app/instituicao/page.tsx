@@ -9,16 +9,7 @@ import SectionHeading from '@/components/page/SectionHeading'
 import { data as boards } from '@/data/instituicao/boards-data'
 import { data as quickLinks } from '@/data/instituicao/links-data'
 import { data as values } from '@/data/instituicao/values-data'
-import { data as visionAndMission } from '@/data/instituicao/vision-mission-data'
-
-const statements = visionAndMission.map(({ description, id, title }) => ({
-  id,
-  text:
-    typeof description === 'string'
-      ? description.replace(/\s+/g, ' ').trim()
-      : '',
-  title,
-}))
+import { data as statements } from '@/data/instituicao/vision-mission-data'
 
 export const metadata: Metadata = {
   description:

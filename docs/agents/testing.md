@@ -11,7 +11,7 @@ Two layers, both wired into CI (`.github/workflows/ci.yml`):
 - Tests are colocated with the code: `*.test.ts` / `*.test.tsx` next to the module under test.
 - Run `npm run test` once, or `npm run test:watch` while developing.
 - The contact flow is covered at both levels: `src/lib/mail.test.ts` exercises the server action (honeypot, rate limit, validation, Resend call) with Next.js and Resend mocked; `contact-schema.test.ts` covers the zod schema.
-- Mock Next.js runtime pieces per test file: `next/navigation` (`usePathname`, `useRouter`, `useSearchParams`), `next-themes` (`useTheme`), and server actions (`@/lib/mail`). Mock `@/components/animations/Animate` to render children directly; `motion`'s viewport observers are not available in jsdom.
+- Mock Next.js runtime pieces per test file: `next/navigation` (`usePathname`, `useRouter`, `useSearchParams`), `next-themes` (`useTheme`), and server actions (`@/lib/mail`).
 - `src/lib/contact-schema.ts` holds the zod schema used by the contact form. It lives outside `mail.ts` because `'use server'` modules may only export async functions.
 
 ## End-to-end smoke tests

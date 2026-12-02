@@ -7,7 +7,6 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { Separator } from '@/components/ui/separator'
 
 export default function IRSDialog() {
   return (
@@ -70,7 +69,7 @@ export default function IRSDialog() {
                       className="h-auto w-full object-contain"
                     />
                   </div>
-                  <Separator className="hidden xl:block" />
+                  <hr className="border-border hidden xl:block" />
                   <p className="fade-in text-primary py-11 text-center text-xl leading-relaxed font-semibold delay-5">
                     No quadro 11 do Modelo 3 da declaração de IRS, selecione a
                     opção para consignar o IRS

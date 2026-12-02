@@ -1,8 +1,6 @@
 'use client'
 
-import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useScrollLock } from 'usehooks-ts'
 
@@ -14,10 +12,8 @@ import { cn } from '@/lib/utils'
 const CONTACT_PATH = '/contato'
 
 const navEntries = menuData.filter((entry) => entry.path !== CONTACT_PATH)
-const contactEntry = menuData.find((entry) => entry.path === CONTACT_PATH)
 
 export default function Header() {
-  const pathname = usePathname()
   const toggleRef = useRef<HTMLButtonElement>(null)
   const [navigationOpen, setNavigationOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -77,8 +73,6 @@ export default function Header() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [closeMenu, navigationOpen])
 
-  const contactActive = pathname === CONTACT_PATH
-
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -86,14 +80,14 @@ export default function Header() {
       </a>
       <header
         className={cn(
-          'bg-background/95 supports-backdrop-filter:bg-background/85 fixed top-0 left-0 z-40 w-full border-t-3 xl:border-t-10 border-t-band backdrop-blur-md transition-shadow duration-300',
+          'bg-background/95 supports-backdrop-filter:bg-background/85 border-t-band fixed top-0 left-0 z-40 w-full border-t-3 backdrop-blur-md transition-shadow duration-300 xl:border-t-10',
           scrolled &&
             'shadow-[0_6px_24px_-12px_rgba(31,32,51,0.18)] dark:shadow-[0_6px_24px_-12px_rgba(0,0,0,0.7)]'
         )}
       >
         <nav
           aria-label="Navegação principal"
-          className="site-container flex h-[calc(var(--header-height-3px))] xl:h-[calc(var(--header-height))] items-center justify-between gap-3 sm:gap-6"
+          className="site-container flex h-[calc(var(--header-height-3px))] items-center justify-between gap-3 sm:gap-6 xl:h-[calc(var(--header-height))]"
         >
           <Link
             className="text-primary group flex min-w-0 items-center gap-2 sm:gap-2.5 lg:gap-3"

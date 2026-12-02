@@ -1,4 +1,4 @@
-import type { Brand } from '@/types/Brand'
+import type { Brand } from '@/data/projectos-parcerias/brands-data'
 
 import PartnerGrid from '@/components/page/PartnerGrid'
 import SectionHeading from '@/components/page/SectionHeading'

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 import type { SocialResponseGroup } from '@/data/responses-data'
-import type { Image } from '@/types/Image'
+import type { GalleryImage } from '@/components/respostas/PhotoGallery'
 
 import CtaBand from '@/components/page/CtaBand'
 import LegacyAnchor from '@/components/page/LegacyAnchor'
@@ -15,7 +15,7 @@ type ResponsesPageProps = {
   extras?: Record<string, ReactNode>
   galleryDescription: string
   group: SocialResponseGroup
-  images: Image[]
+  images: GalleryImage[]
   intro: string
   title: ReactNode
 }

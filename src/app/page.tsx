@@ -5,17 +5,14 @@ import HomeMembership from '@/components/home/HomeMembership'
 import HomeMission from '@/components/home/HomeMission'
 import HomePartners from '@/components/home/HomePartners'
 import HomeResponses from '@/components/home/HomeResponses'
-import { responseGroups, values } from '@/data/responses-data'
+import { data as valuesData } from '@/data/instituicao/values-data'
 import { data as visionMission } from '@/data/instituicao/vision-mission-data'
 import { data as brands } from '@/data/projectos-parcerias/brands-data'
+import { responseGroups } from '@/data/responses-data'
 
-const missionDescription = visionMission.find(
-  (item) => item.title === 'Missão'
-)?.description
 const mission =
-  typeof missionDescription === 'string'
-    ? missionDescription.replace(/\s+/g, ' ').trim()
-    : ''
+  visionMission.find((item) => item.title === 'Missão')?.text ?? ''
+const values = valuesData.map((value) => value.title)
 
 export const metadata: Metadata = {
   description:

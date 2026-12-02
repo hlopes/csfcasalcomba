@@ -1,24 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  infanciaGroup,
-  seniorGroup,
-  splitServices,
-} from '@/data/responses-data'
-
-describe('splitServices', () => {
-  it('splits on commas outside parentheses and capitalises each item', () => {
-    expect(
-      splitServices(
-        'Alimentação, cuidados de imagem (cabeleireiro, manicure, pedicure), transporte.'
-      )
-    ).toEqual([
-      'Alimentação',
-      'Cuidados de imagem (cabeleireiro, manicure, pedicure)',
-      'Transporte',
-    ])
-  })
-})
+import { infanciaGroup, seniorGroup } from '@/data/responses-data'
 
 describe('response groups', () => {
   it('links every response to its anchor on the group page', () => {
@@ -34,7 +16,7 @@ describe('response groups', () => {
     ])
   })
 
-  it('splits the acronym out of the response title', () => {
+  it('lists each response with its acronym and services', () => {
     const erpi = seniorGroup.responses.find(
       (response) => response.id === 'erpi'
     )

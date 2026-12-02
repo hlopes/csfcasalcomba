@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import { MotionConfig } from 'motion/react'
 import { ThemeProvider } from 'next-themes'
 import { Lexend, Source_Sans_3 } from 'next/font/google'
 
@@ -83,24 +82,22 @@ export default function RootLayout({ children }: RootLayoutProps) {
         id="scrollable"
       >
         <JsonLd />
-        <MotionConfig reducedMotion="user">
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="light"
-            disableTransitionOnChange
-            enableSystem
-          >
-            <Header />
-            {children}
-            <Footer />
-            <ScrollReveal />
-            <ScrollToTop />
-            <ExternalLinksMenu />
-            {/* TODO: Re-enable when IRS campaign is active again */}
-            {/* <IRSDialog /> */}
-            <Toaster richColors />
-          </ThemeProvider>
-        </MotionConfig>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          disableTransitionOnChange
+          enableSystem
+        >
+          <Header />
+          {children}
+          <Footer />
+          <ScrollReveal />
+          <ScrollToTop />
+          <ExternalLinksMenu />
+          {/* TODO: Re-enable when IRS campaign is active again */}
+          {/* <IRSDialog /> */}
+          <Toaster richColors />
+        </ThemeProvider>
         <Analytics />
         <SpeedInsights />
       </body>

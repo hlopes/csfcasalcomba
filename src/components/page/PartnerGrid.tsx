@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-import type { Brand } from '@/types/Brand'
+import type { Brand } from '@/data/projectos-parcerias/brands-data'
 
 import { cn } from '@/lib/utils'
 

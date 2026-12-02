@@ -1,10 +1,10 @@
 'use client'
 
-import { motion } from 'motion/react'
 import { BookOpen, ExternalLink } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 import FacebookIcon from '@/components/icons/FacebookIcon'
+import { cn } from '@/lib/utils'
 
 const links = [
   {
@@ -26,14 +26,9 @@ export default function ExternalLinksMenu() {
   const [pinned, setPinned] = useState(false)
   const open = hovered || pinned
 
-  const close = () => {
-    setHovered(false)
-    setPinned(false)
-  }
-
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
         setHovered(false)
         setPinned(false)
       }
@@ -45,66 +40,65 @@ export default function ExternalLinksMenu() {
 
   return (
     <div className="fixed right-0 bottom-24 z-50 lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2">
-      <motion.div
+      <div
         className="relative"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
-        <motion.div
-          animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }}
-          className="absolute right-0 bottom-full overflow-hidden pb-3"
-          initial={false}
-          transition={{ duration: 0.3, ease: 'easeOut' }}
+        <ul
+          className={cn(
+            'absolute right-0 bottom-full flex flex-col items-end gap-3 pb-3 transition-[opacity,visibility] duration-300',
+            open ? 'visible opacity-100' : 'invisible opacity-0'
+          )}
         >
-          <div className="flex flex-col items-end gap-3">
-            {links.map(({ href, icon: Icon, iconClassName, label }, i) => (
-              <motion.a
-                key={label}
-                className="dark:bg-blacksection border-stroke bg-background flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium dark:border"
+          {links.map(({ href, icon: Icon, iconClassName, label }, index) => (
+            <li
+              className={cn(
+                'transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                open ? 'translate-x-0' : 'translate-x-6'
+              )}
+              key={label}
+              style={{ transitionDelay: open ? `${index * 50}ms` : '0ms' }}
+            >
+              <a
+                className="border-border bg-background text-ink hover:border-primary/50 dark:bg-surface flex min-h-11 items-center gap-2 rounded-lg border px-4 text-sm font-medium shadow-[0_10px_24px_-16px_rgba(31,32,51,0.4)] transition-colors"
                 href={href}
-                animate={
-                  open
-                    ? { opacity: 1, rotate: 0, scale: 1, x: 0 }
-                    : { opacity: 0, rotate: 10, scale: 0.6, x: 60 }
-                }
-                initial={false}
                 rel="noopener noreferrer"
                 target="_blank"
-                transition={{
-                  delay: open ? i * 0.05 : 0,
-                  type: 'spring',
-                  stiffness: 300,
-                  damping: 22,
-                }}
               >
-                <Icon className={`${iconClassName} h-4 w-4`} />
+                <Icon
+                  aria-hidden="true"
+                  className={cn('size-4', iconClassName)}
+                />
                 <span className="whitespace-nowrap">{label}</span>
-              </motion.a>
-            ))}
-          </div>
-        </motion.div>
-        <motion.button
+                <span className="sr-only"> (abre numa nova janela)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <button
           aria-expanded={open}
           aria-label="Links externos"
-          className="bg-primary flex h-12 w-12 cursor-pointer items-center justify-center text-white shadow-lg"
+          className="bg-primary text-primary-foreground flex size-12 cursor-pointer items-center justify-center shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95"
           onClick={() => {
             if (pinned) {
-              close()
+              setHovered(false)
+              setPinned(false)
             } else {
               setPinned(true)
             }
           }}
-          whileHover={{ scale: 1.06 }}
-          whileTap={{ scale: 0.94 }}
+          type="button"
         >
-          <motion.span
-            animate={{ rotate: open ? 45 : 0 }}
-            transition={{ duration: 0.25 }}
-          >
-            <ExternalLink className="h-5 w-5" />
-          </motion.span>
-        </motion.button>
-      </motion.div>
+          <ExternalLink
+            aria-hidden="true"
+            className={cn(
+              'size-5 transition-transform duration-300',
+              open && 'rotate-45'
+            )}
+          />
+        </button>
+      </div>
     </div>
   )
 }
