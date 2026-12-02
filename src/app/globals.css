@@ -49,6 +49,9 @@
   --color-strokedark: var(--strokedark, var(--stroke));
   --color-hoverdark: var(--hoverdark);
   --color-alabaster: var(--alabaster);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-band: var(--band);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -73,8 +76,11 @@
 
 :root {
   --radius: 0.625rem;
-  --header-height: 10rem;
+  --header-height: 4.75rem;
   --background: #faf7f2;
+  --ink: #1f2033;
+  --surface: #f2ede4;
+  --band: #0e7490;
   --foreground: #52536b;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -115,6 +121,9 @@
 
 .dark {
   --background: #121212;
+  --ink: #f4f4f5;
+  --surface: #1a1a1a;
+  --band: #0e5e74;
   --foreground: #ccc;
   --strokedark: #2d2f40;
   --card: oklch(0.205 0 0);
@@ -156,8 +165,25 @@
     @apply border-border outline-ring/50;
   }
 
+  @media (min-width: 1024px) {
+    :root {
+      --header-height: 5.5rem;
+    }
+  }
+
   html {
     scroll-padding-top: calc(var(--header-height) + 1rem);
+    scrollbar-color: color-mix(in oklab, var(--foreground) 35%, transparent)
+      transparent;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 24%, transparent);
+    color: var(--ink);
+  }
+
+  a {
+    text-underline-offset: 0.22em;
   }
 
   body {
@@ -189,12 +215,6 @@
 }
 
 @layer utilities {
-  @media (max-width: 1280px) {
-    .navbar {
-      @apply bg-background max-h-[400px] overflow-y-auto;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -207,10 +227,30 @@
   }
 }
 
-@utility dropdown {
-  @apply bg-background hidden min-w-max flex-col gap-4 px-4 pt-4 duration-300 ease-in xl:invisible xl:absolute xl:right-0 xl:mt-0 xl:flex xl:w-[250px] xl:translate-y-10 xl:px-0 xl:pr-6 xl:pb-6 xl:opacity-0 xl:group-focus-within:visible xl:group-focus-within:translate-y-0 xl:group-focus-within:opacity-100 xl:group-hover:visible xl:group-hover:translate-y-0 xl:group-hover:opacity-100;
-}
-
 @utility skip-link {
   @apply bg-primary text-primary-foreground sr-only z-100 rounded-md px-4 py-3 text-sm font-semibold focus:not-sr-only focus:absolute focus:top-4 focus:left-4;
+}
+
+@utility site-container {
+  @apply max-w-c-1390 mx-auto w-full px-5 md:px-8 2xl:px-0;
+}
+
+@utility rise-in {
+  animation: rise-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    filter: blur(6px);
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Logo mark rendered as a mask so it follows the theme's accent colour. */
+@utility logo-mark {
+  aspect-ratio: 123 / 146;
+  background-color: currentColor;
+  display: block;
+  mask: url('/images/logo/logo-mark.png') center / contain no-repeat;
 }

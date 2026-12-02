@@ -44,7 +44,7 @@ export default function ExternalLinksMenu() {
   }, [])
 
   return (
-    <div className="fixed top-1/2 right-0 z-50 -translate-y-1/2">
+    <div className="fixed right-0 bottom-24 z-50 lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2">
       <motion.div
         className="relative"
         onMouseEnter={() => setHovered(true)}

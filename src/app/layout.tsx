@@ -23,7 +23,7 @@ import { Toaster } from '@/components/ui/sonner'
 const display = Lexend({
   subsets: ['latin'],
   variable: '--font-display-sans',
-  weight: ['400', '600', '700'],
+  weight: ['300', '400', '600', '700'],
 })
 
 const source = Source_Sans_3({

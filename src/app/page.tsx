@@ -1,9 +1,21 @@
 import type { Metadata } from 'next'
 
-import Callout from '@/components/callout/Callout'
-import Features from '@/components/features/Features'
-import HeroPrimary from '@/components/hero/HeroPrimary'
-import { featuresData } from '@/data/home/features-data'
+import HomeHero from '@/components/home/HomeHero'
+import HomeMembership from '@/components/home/HomeMembership'
+import HomeMission from '@/components/home/HomeMission'
+import HomePartners from '@/components/home/HomePartners'
+import HomeResponses from '@/components/home/HomeResponses'
+import { responseGroups, values } from '@/data/home/responses-data'
+import { data as visionMission } from '@/data/instituicao/vision-mission-data'
+import { data as brands } from '@/data/projectos-parcerias/brands-data'
+
+const missionDescription = visionMission.find(
+  (item) => item.title === 'Missão'
+)?.description
+const mission =
+  typeof missionDescription === 'string'
+    ? missionDescription.replace(/\s+/g, ' ').trim()
+    : ''
 
 export const metadata: Metadata = {
   description:
@@ -34,9 +46,11 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main className="mt-[var(--header-height)]" id="main-content">
-      <HeroPrimary />
-      <Callout />
-      <Features data={featuresData} />
+      <HomeHero />
+      <HomeResponses groups={responseGroups} />
+      <HomeMission mission={mission} values={values} />
+      <HomePartners brands={brands} />
+      <HomeMembership />
     </main>
   )
 }
