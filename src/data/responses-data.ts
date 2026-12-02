@@ -109,7 +109,6 @@ export const seniorGroup: SocialResponseGroup = {
         'Pessoas com idade superior a 65 anos, salvo situações excecionais.',
       description:
         'Resposta social que consiste na prestação de cuidados e serviços a pessoas idosas que se encontram no seu domicílio, em situação de dependência física e/ou psíquica, que precisam de apoio para assegurar a satisfação das suas necessidades básicas e a realização de atividades da vida diária, prevenindo situações de dependência ou o seu agravamento.',
-      enrolment: 'Aceitamos Inscrições',
       hours:
         'Dias úteis (das 7h30 às 19h), fim de semana e feriados (das 8h30 às 18h).',
       id: 'sad',
@@ -136,7 +135,6 @@ export const seniorGroup: SocialResponseGroup = {
         'Pessoas com idade superior a 65 anos, salvo situações excecionais.',
       description:
         'Resposta Social desenvolvida em equipamento, que consiste na prestação de serviços que contribuem para a manutenção das pessoas idosas no seu meio sociofamiliar, visando a promoção da autonomia e a prevenção de situações de dependência ou o seu agravamento.',
-      enrolment: 'Aceitamos Inscrições',
       hours:
         'Dias úteis (das 9h às 19h), fim de semana e feriados (das 10h30 às 19h).',
       id: 'cd',
@@ -163,7 +161,6 @@ export const seniorGroup: SocialResponseGroup = {
         'Pessoas com 65 ou mais anos que, por razões familiares, de dependência, de isolamento, de solidão ou insegurança, não podem permanecer na sua residência.',
       description:
         'Resposta social que desenvolve atividades de apoio psicológico e social a pessoas idosas através do alojamento coletivo, promovendo a qualidade de vida e o envelhecimento ativo.',
-      enrolment: 'Aceitamos Inscrições',
       hours: 'Todos os dias (24 horas).',
       id: 'erpi',
       name: 'Estrutura Residencial para Pessoas Idosas',
