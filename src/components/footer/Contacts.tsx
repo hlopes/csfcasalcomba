@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils'
 const phoneGroups = [
   {
     numbers: ['933 573 804', '231 201 400'],
-    title: 'Gabinete Técnico',
+    title: 'Serviços Administrativos e Área Sénior Recepção',
   },
   {
     numbers: ['933 573 804', '231 201 401'],

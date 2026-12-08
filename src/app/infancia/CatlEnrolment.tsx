@@ -248,7 +248,7 @@ export default function CatlEnrolment() {
         Inscrições para o ano letivo 2026/2027
       </h3>
       <p className="mt-2 text-pretty">
-        Consulte os documentos a entregar até 30 de junho.
+        Consulte os documentos a entregar.
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         {enrolments.map((enrolment, index) => (
