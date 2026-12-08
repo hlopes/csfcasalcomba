@@ -1,3 +1,5 @@
+import { institution } from '@/data/institution-data'
+
 export default function JsonLd() {
   const baseUrl =
     process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.csfcasalcomba.com'
@@ -38,7 +40,7 @@ export default function JsonLd() {
         ],
         description:
           'O Centro Social da Freguesia de Casal Comba é uma Instituição Particular de Solidariedade Social (IPSS), com respostas sociais dedicadas à infância, terceira idade e apoio à comunidade.',
-        email: 'csfcc.geral@csfcasalcomba.com',
+        email: institution.email,
         geo: {
           '@type': 'GeoCoordinates',
           latitude: 40.366273,
