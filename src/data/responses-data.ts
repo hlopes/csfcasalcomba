@@ -42,7 +42,7 @@ export const infanciaGroup: SocialResponseGroup = {
   range: 'Dos 4 meses aos 12 anos',
   responses: withLinks('/infancia', [
     {
-      audience: 'Crianças dos 4 meses aos 3 anos.',
+      audience: 'Bebés até 3 anos de idade.',
       description:
         'Resposta social de natureza socioeducativa que visa apoiar as famílias e proporcionar às crianças um clima de segurança física e emocional, que contribua para o seu bem estar e para o desenvolvimento de competências.',
       hours: 'Dias úteis (das 7h30 às 19h15).',
@@ -50,12 +50,11 @@ export const infanciaGroup: SocialResponseGroup = {
       name: 'Creche',
       services: [
         'Acompanhamento personalizado e vigilância diária das crianças',
-        'Apoio psicológico e social',
+        'Apoio psicosocial',
         'Alimentação',
         'Cuidados de higiene pessoal',
         'Atividades pedagógicas',
         'Lúdicas e de motricidade',
-        'Transporte',
       ],
     },
     {
@@ -63,12 +62,12 @@ export const infanciaGroup: SocialResponseGroup = {
       audience: 'Crianças dos 3 aos 6 anos.',
       description:
         'Resposta às necessidades dos agregados familiares que visa assegurar o acompanhamento das crianças na educação pré-escolar antes e/ou depois do período diário de atividades educativas e durante os períodos de interrupção destas atividades.',
-      hours: 'Todos os dias úteis (das 9h às 19h00).',
+      hours: 'Todos os dias úteis (das 7:30h às 19h00).',
       id: 'aaaf',
       name: 'Atividades de Animação e Apoio à Família',
       services: [
         'Acompanhamento personalizado e vigilância diária das crianças',
-        'Apoio psicológico e social',
+        'Apoio psicosocial',
         'Atividades lúdicas e socioeducativas',
         'Alimentação',
         'Prolongamento de horário e transporte',
@@ -85,7 +84,7 @@ export const infanciaGroup: SocialResponseGroup = {
       name: 'Centro de Atividades de Tempos Livres',
       services: [
         'Acompanhamento personalizado e vigilância diária das crianças',
-        'Apoio psicológico e social',
+        'Apoio psicosocial',
         'Atividades de animação',
         'Convívio e lúdicas',
         'Apoio e acompanhamento na realização de trabalhos escolares',

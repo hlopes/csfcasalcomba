@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import CatlEnrolment from '@/app/infancia/CatlEnrolment'
+import CrecheEnrolment from '@/app/infancia/CrecheEnrolment'
 import ResponsesPage from '@/components/respostas/ResponsesPage'
 import { images } from '@/data/infancia/images-data'
 import { infanciaGroup } from '@/data/responses-data'
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
 export default function Infancia() {
   return (
     <ResponsesPage
-      extras={{ catl: <CatlEnrolment /> }}
+      extras={{ creche: <CrecheEnrolment />, catl: <CatlEnrolment /> }}
       galleryDescription="As salas, o berçário e os recreios onde as crianças passam o dia."
       group={infanciaGroup}
       images={images}

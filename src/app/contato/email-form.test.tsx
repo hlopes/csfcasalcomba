@@ -4,17 +4,17 @@ import { toast } from 'sonner'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import EmailForm from '@/app/contato/email-form'
-import { sendEmail } from '@/lib/mail'
+import { sendContactMessage } from '@/app/contato/actions'
 
-vi.mock('@/lib/mail', () => ({
-  sendEmail: vi.fn(),
+vi.mock('@/app/contato/actions', () => ({
+  sendContactMessage: vi.fn(),
 }))
 
 vi.mock('sonner', () => ({
   toast: { error: vi.fn(), success: vi.fn() },
 }))
 
-const sendEmailMock = vi.mocked(sendEmail)
+const sendMock = vi.mocked(sendContactMessage)
 
 async function fillAndSubmit() {
   const user = userEvent.setup()
@@ -32,24 +32,24 @@ async function fillAndSubmit() {
 describe('EmailForm', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    vi.spyOn(console, 'error').mockImplementation(() => {})
   })
 
   it('sends the form and confirms success', async () => {
-    sendEmailMock.mockResolvedValue({ data: null, error: null })
+    sendMock.mockResolvedValue({ kind: 'sent' })
 
     await fillAndSubmit()
 
     await waitFor(() => {
       expect(toast.success).toHaveBeenCalledWith('Email enviado com sucesso.')
     })
-    expect(sendEmailMock).toHaveBeenCalledOnce()
+    expect(sendMock).toHaveBeenCalledOnce()
     expect(screen.getByLabelText(/Email/)).toHaveValue('')
   })
 
   it('shows field errors returned by the server action', async () => {
-    sendEmailMock.mockResolvedValue({
-      errors: { email: ['Email inválido'] },
+    sendMock.mockResolvedValue({
+      fieldErrors: { email: ['Email inválido'] },
+      kind: 'invalid',
     })
 
     await fillAndSubmit()
@@ -68,13 +68,7 @@ describe('EmailForm', () => {
   })
 
   it('shows a rate limit message in a toast', async () => {
-    sendEmailMock.mockResolvedValue({
-      error: {
-        message:
-          'Demasiados pedidos. Aguarde um momento antes de tentar novamente.',
-        name: 'rate_limit',
-      },
-    })
+    sendMock.mockResolvedValue({ kind: 'throttled' })
 
     await fillAndSubmit()
 
@@ -83,5 +77,18 @@ describe('EmailForm', () => {
         'Demasiados pedidos. Aguarde um momento antes de tentar novamente.'
       )
     })
+  })
+
+  it('shows a generic error when sending fails', async () => {
+    sendMock.mockRejectedValue(new Error('network'))
+
+    await fillAndSubmit()
+
+    await waitFor(() => {
+      expect(toast.error).toHaveBeenCalledWith(
+        'Uh oh! Ocorreu um erro inesperado.'
+      )
+    })
+    expect(screen.getByRole('button', { name: 'Enviar' })).toBeEnabled()
   })
 })

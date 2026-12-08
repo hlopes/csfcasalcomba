@@ -4,9 +4,10 @@ import Link from 'next/link'
 
 import Contacts from '@/components/footer/Contacts'
 import FacebookIcon from '@/components/icons/FacebookIcon'
+import { institution } from '@/data/institution-data'
 import { menuData } from '@/data/menu-data'
 
-const EMAIL = 'csfcc.geral@csfcasalcomba.com'
+const EMAIL = institution.email
 const MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=Centro+Social+da+Freguesia+de+Casal+Comba'
 

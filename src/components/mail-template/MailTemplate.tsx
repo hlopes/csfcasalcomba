@@ -4,10 +4,10 @@ import { Container, Heading, Hr, Html, Section, Text } from 'react-email'
 
 type MailTemplateProps = {
   content: string
-  from: string
+  visitorAddress: string
 }
 
-const MailTemplate = ({ content, from }: MailTemplateProps) => {
+const MailTemplate = ({ content, visitorAddress }: MailTemplateProps) => {
   return (
     <Html lang="pt">
       <Container style={container}>
@@ -16,7 +16,8 @@ const MailTemplate = ({ content, from }: MailTemplateProps) => {
             A partir do site www.csfcasalcomba.com
           </Text>
           <Heading style={global.heading}>
-            Mensagem de: <a href={`mailto:${from}`}>{from}</a>
+            Mensagem de:{' '}
+            <a href={`mailto:${visitorAddress}`}>{visitorAddress}</a>
           </Heading>
         </Section>
         <Hr style={global.hr} />

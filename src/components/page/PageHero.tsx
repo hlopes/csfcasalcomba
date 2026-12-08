@@ -124,10 +124,6 @@ export default function PageHero({
 
   return (
     <section aria-labelledby="page-title" className="relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="border-primary/20 absolute -top-56 -right-48 size-[30rem] rounded-full border lg:-top-72 lg:-right-40 lg:size-[40rem]"
-      />
       <div className="site-container relative pt-8 pb-12 lg:pt-12 lg:pb-16">
         <Breadcrumbs crumbs={crumbs} current={current} />
         <div className="grid gap-x-10 lg:grid-cols-12 lg:items-end">

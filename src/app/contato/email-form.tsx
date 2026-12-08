@@ -7,16 +7,18 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { sendEmail } from '@/lib/mail'
+import { sendContactMessage } from '@/app/contato/actions'
+import {
+  type ContactFieldErrors,
+  MESSAGE_MAX_LENGTH,
+  SUBJECT_MAX_LENGTH,
+} from '@/lib/contact/schema'
+import type { ContactFormResult } from '@/lib/contact/submission'
 
-type FieldErrors = {
-  email?: string[]
-  message?: string[]
-  subject?: string[]
-}
+const UNEXPECTED_ERROR = 'Uh oh! Ocorreu um erro inesperado.'
 
 export default function EmailForm() {
-  const [errors, setErrors] = useState<FieldErrors | null>(null)
+  const [errors, setErrors] = useState<ContactFieldErrors | null>(null)
   const [isSending, setIsSending] = useState(false)
   const summaryRef = useRef<HTMLDivElement>(null)
   const formRef = useRef<HTMLFormElement>(null)
@@ -25,27 +27,34 @@ export default function EmailForm() {
     setErrors(null)
     setIsSending(true)
 
-    const result = await sendEmail(formData)
+    let result: ContactFormResult
 
-    setIsSending(false)
-
-    if (result?.error || result?.errors) {
-      console.error(result?.error)
-      if (result?.errors) {
-        setErrors(result.errors as FieldErrors)
-      }
-      if (result?.error?.name === 'rate_limit') {
-        toast.error(result.error.message)
-      } else {
-        toast.error('Uh oh! Ocorreu um erro inesperado.')
-      }
-
-      return
+    try {
+      result = await sendContactMessage(formData)
+    } catch {
+      result = { kind: 'failed' }
+    } finally {
+      setIsSending(false)
     }
 
-    setErrors(null)
-    formRef.current?.reset()
-    toast.success('Email enviado com sucesso.')
+    switch (result.kind) {
+      case 'sent':
+        formRef.current?.reset()
+        toast.success('Email enviado com sucesso.')
+        break
+      case 'invalid':
+        setErrors(result.fieldErrors)
+        toast.error(UNEXPECTED_ERROR)
+        break
+      case 'throttled':
+        toast.error(
+          'Demasiados pedidos. Aguarde um momento antes de tentar novamente.'
+        )
+        break
+      case 'failed':
+        toast.error(UNEXPECTED_ERROR)
+        break
+    }
   }
 
   const emailError = errors?.email?.[0]
@@ -149,6 +158,7 @@ export default function EmailForm() {
             aria-invalid={Boolean(subjectError)}
             autoComplete="off"
             id="subject"
+            maxLength={SUBJECT_MAX_LENGTH}
             name="subject"
             placeholder="Em que podemos ajudar"
             required
@@ -172,6 +182,7 @@ export default function EmailForm() {
             aria-describedby={messageError ? 'message-error' : undefined}
             aria-invalid={Boolean(messageError)}
             id="message"
+            maxLength={MESSAGE_MAX_LENGTH}
             name="message"
             placeholder="Deixe o seu comentário ou questão"
             required
