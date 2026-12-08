@@ -19,7 +19,7 @@ type ContactsProps = {
   className?: string
 }
 
-export default function Contacts({ className }: ContactsProps) {
+export default function Contacts({ className }: Readonly<ContactsProps>) {
   return (
     <dl
       className={cn(

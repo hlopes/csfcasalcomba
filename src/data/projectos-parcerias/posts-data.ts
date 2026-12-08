@@ -4,6 +4,8 @@ export type Post = {
   fit?: 'contain' | 'cover'
   icon: string
   id: number
+  /** Anchor the image's crop to the top, for portrait photos whose faces sit high. */
+  imagePosition?: 'top'
   title: string
   url?: string
 }
@@ -25,6 +27,7 @@ export const data: Post[] = [
     // reuse the upscaled SAD photo of the same service.
     icon: '/images/home/respostas/sad.webp',
     id: 2,
+    imagePosition: 'top',
     title: 'Promoção da Qualidade do Serviço de Apoio Domiciliário (SAD)',
     url: 'https://a2dcc7ae-339c-42c8-a14d-0b993221f889.filesusr.com/ugd/aa7053_30122614c830417a83d9d8ff0f85195f.pdf',
   },

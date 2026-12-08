@@ -10,6 +10,8 @@ export type SocialResponse = {
   /** Doubles as the section anchor and the photo name. */
   id: string
   image: string
+  /** Anchor the photo's crop to the top, for portrait photos whose faces sit high. */
+  imagePosition?: 'top'
   name: string
   services: string[]
 }
@@ -111,6 +113,7 @@ export const seniorGroup: SocialResponseGroup = {
       hours:
         'Dias úteis (das 7h30 às 19h), fim de semana e feriados (das 8h30 às 18h).',
       id: 'sad',
+      imagePosition: 'top',
       name: 'Serviço de Apoio Domiciliário',
       services: [
         'Cuidados de higiene e conforto pessoal',

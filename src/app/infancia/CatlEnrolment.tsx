@@ -95,7 +95,7 @@ const enrolments: Enrolment[] = [
   },
 ]
 
-function DocumentGroups({ groups }: { groups: DocumentGroup[] }) {
+function DocumentGroups({ groups }: Readonly<{ groups: DocumentGroup[] }>) {
   // Numbering runs on across groups so every document has a unique number.
   const offsets = groups.map((_, index) =>
     groups
@@ -147,10 +147,10 @@ function DocumentGroups({ groups }: { groups: DocumentGroup[] }) {
 function EnrolmentDialog({
   enrolment,
   primary,
-}: {
+}: Readonly<{
   enrolment: Enrolment
   primary: boolean
-}) {
+}>) {
   const { action, groups, label, notes, title } = enrolment
   const total = groups.reduce((sum, group) => sum + group.documents.length, 0)
 
