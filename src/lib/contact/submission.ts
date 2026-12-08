@@ -1,3 +1,5 @@
+import { z } from 'zod'
+
 import { institution } from '@/data/institution-data'
 import type { RateLimiter } from '@/lib/contact/rate-limiter'
 import { type ContactFieldErrors, contactSchema } from '@/lib/contact/schema'
@@ -71,7 +73,10 @@ export async function submitContact(
   })
 
   if (!parsed.success) {
-    return { fieldErrors: parsed.error.flatten().fieldErrors, kind: 'invalid' }
+    return {
+      fieldErrors: z.flattenError(parsed.error).fieldErrors,
+      kind: 'invalid',
+    }
   }
 
   if (!limiter.tryAcquire(visitorKey)) {

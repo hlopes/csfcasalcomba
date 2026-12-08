@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest'
+import { z } from 'zod'
 
 import {
   contactSchema,
   MESSAGE_MAX_LENGTH,
   SUBJECT_MAX_LENGTH,
 } from '@/lib/contact/schema'
+
+function fieldErrors(result: ReturnType<typeof contactSchema.safeParse>) {
+  return result.success ? {} : z.flattenError(result.error).fieldErrors
+}
 
 const valid = {
   email: 'ana@example.com',
@@ -26,15 +31,13 @@ describe('contactSchema', () => {
   it('rejects an invalid email address', () => {
     const result = contactSchema.safeParse({ ...valid, email: 'ana' })
 
-    expect(result.error?.flatten().fieldErrors.email).toEqual([
-      'Email inválido',
-    ])
+    expect(fieldErrors(result).email).toEqual(['Email inválido'])
   })
 
   it('reports every missing field', () => {
     const result = contactSchema.safeParse({})
 
-    expect(result.error?.flatten().fieldErrors).toEqual({
+    expect(fieldErrors(result)).toEqual({
       email: ['Email inválido'],
       message: ['Mensagem inválida'],
       subject: ['Assunto inválido'],
@@ -48,7 +51,7 @@ describe('contactSchema', () => {
       subject: '',
     })
 
-    expect(result.error?.flatten().fieldErrors).toEqual({
+    expect(fieldErrors(result)).toEqual({
       message: ['Mensagem obrigatória'],
       subject: ['Assunto obrigatório'],
     })
@@ -61,7 +64,7 @@ describe('contactSchema', () => {
       subject: 'a'.repeat(SUBJECT_MAX_LENGTH + 1),
     })
 
-    expect(result.error?.flatten().fieldErrors).toEqual({
+    expect(fieldErrors(result)).toEqual({
       message: ['Mensagem demasiado longa'],
       subject: ['Assunto demasiado longo'],
     })
