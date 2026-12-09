@@ -56,50 +56,61 @@ export default function ProjectosParcerias() {
             Projetos
           </h2>
           <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:gap-x-10">
-            {projectsData.map(({ description, fit, icon, id, title, url }) => (
-              <li className="group relative flex flex-col" key={id}>
-                <div
-                  className={cn(
-                    'relative aspect-[16/10] overflow-hidden rounded-[2rem]',
-                    fit === 'contain'
-                      ? 'border-border/70 border bg-white dark:border-transparent dark:bg-[#ebe6dd]'
-                      : 'bg-surface'
-                  )}
-                >
-                  <Image
-                    alt=""
+            {projectsData.map(
+              (
+                { description, fit, icon, id, imagePosition, title, url },
+                index
+              ) => (
+                <li className="group relative flex flex-col" key={id}>
+                  <div
                     className={cn(
-                      'transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]',
-                      fit === 'contain' ? 'object-contain p-6' : 'object-cover'
+                      'relative aspect-[16/10] overflow-hidden rounded-[2rem]',
+                      fit === 'contain'
+                        ? 'border-border/70 border bg-white dark:border-transparent dark:bg-[#ebe6dd]'
+                        : 'bg-surface'
                     )}
-                    fill
-                    sizes="(min-width: 1390px) 670px, (min-width: 768px) 46vw, 92vw"
-                    src={icon}
-                  />
-                </div>
-                <h3 className="font-display text-ink mt-6 text-2xl leading-snug font-light text-balance lg:text-3xl">
-                  <a
-                    className="after:absolute after:inset-0 after:rounded-[2rem] after:content-[''] group-focus-within:after:outline-3 group-focus-within:after:outline-offset-4 group-focus-within:after:outline-[var(--primary)] focus-visible:outline-none"
-                    href={url}
-                    rel="noopener noreferrer"
-                    target="_blank"
                   >
-                    {title}
-                    <span className="sr-only"> (abre numa nova janela)</span>
-                  </a>
-                </h3>
-                <p className="mt-4 leading-relaxed text-pretty">
-                  {description}
-                </p>
-                <span
-                  aria-hidden="true"
-                  className="text-primary mt-5 inline-flex items-center gap-2 text-sm font-semibold"
-                >
-                  Saber mais
-                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
-              </li>
-            ))}
+                    <Image
+                      alt=""
+                      className={cn(
+                        'transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]',
+                        fit === 'contain'
+                          ? 'object-contain p-6'
+                          : 'object-cover',
+                        imagePosition === 'top' && 'object-top'
+                      )}
+                      fill
+                      // The first row of cards sits right under the hero and
+                      // holds the page's LCP image, so don't lazy-load it.
+                      loading={index < 2 ? 'eager' : 'lazy'}
+                      sizes="(min-width: 1390px) 670px, (min-width: 768px) 46vw, 92vw"
+                      src={icon}
+                    />
+                  </div>
+                  <h3 className="font-display text-ink mt-6 text-2xl leading-snug font-light text-balance lg:text-3xl">
+                    <a
+                      className="after:absolute after:inset-0 after:rounded-[2rem] after:content-[''] group-focus-within:after:outline-3 group-focus-within:after:outline-offset-4 group-focus-within:after:outline-[var(--primary)] focus-visible:outline-none"
+                      href={url}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      {title}
+                      <span className="sr-only"> (abre numa nova janela)</span>
+                    </a>
+                  </h3>
+                  <p className="mt-4 leading-relaxed text-pretty">
+                    {description}
+                  </p>
+                  <span
+                    aria-hidden="true"
+                    className="text-primary mt-5 inline-flex items-center gap-2 text-sm font-semibold"
+                  >
+                    Saber mais
+                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </li>
+              )
+            )}
           </ul>
 
           <a

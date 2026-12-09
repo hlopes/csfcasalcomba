@@ -39,7 +39,10 @@ export default function ResponseSection({
             <div className="bg-surface relative aspect-[4/3] overflow-hidden rounded-[2rem] lg:sticky lg:top-[calc(var(--header-height)+2rem)]">
               <Image
                 alt=""
-                className="object-cover"
+                className={cn(
+                  'object-cover',
+                  response.imagePosition === 'top' && 'object-top'
+                )}
                 fill
                 priority={priority}
                 sizes="(min-width: 1390px) 560px, (min-width: 1024px) 40vw, 92vw"

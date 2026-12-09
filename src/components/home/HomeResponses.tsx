@@ -4,6 +4,8 @@ import Link from 'next/link'
 
 import type { SocialResponseGroup } from '@/data/responses-data'
 
+import { cn } from '@/lib/utils'
+
 type HomeResponsesProps = {
   groups: SocialResponseGroup[]
 }
@@ -70,7 +72,10 @@ export default function HomeResponses({ groups }: HomeResponsesProps) {
                     <div className="bg-surface relative aspect-[4/3] overflow-hidden rounded-2xl">
                       <Image
                         alt=""
-                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                        className={cn(
+                          'object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]',
+                          response.imagePosition === 'top' && 'object-top'
+                        )}
                         fill
                         sizes="(min-width: 1390px) 330px, (min-width: 768px) 30vw, 92vw"
                         src={response.image}
