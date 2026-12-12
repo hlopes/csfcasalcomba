@@ -17,14 +17,47 @@ updates:
     commit-message:
       prefix: 'chore'
       include: 'scope'
-    # TypeScript 7 is the native rewrite and is not yet supported by the
-    # typescript-eslint version bundled in eslint-config-next, which crashes.
+    # Wait before adopting new releases (does not delay security updates)
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
     ignore:
+      # TypeScript 7 is the native rewrite and is not yet supported by the
+      # typescript-eslint version bundled in eslint-config-next, which crashes.
       - dependency-name: 'typescript'
         update-types:
           - 'version-update:semver-major'
-    # Group dependencies updates together
+      # Keep the Node types on the same major as the Node version used in CI.
+      - dependency-name: '@types/node'
+        update-types:
+          - 'version-update:semver-major'
+    # Majors outside these groups get their own pull request
     groups:
-      dependencies:
+      # These two must move together, majors included
+      next:
+        patterns:
+          - 'next'
+          - 'eslint-config-next'
+      minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - 'minor'
+          - 'patch'
+
+  # Keep the actions used in the workflows up to date
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    labels:
+      - 'dependencies'
+    commit-message:
+      prefix: 'chore'
+      include: 'scope'
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
         patterns:
           - '*'
